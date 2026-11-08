@@ -2097,6 +2097,130 @@ export const cvData = {
       ],
     },
     {
+      name: "Eventy — Mappa degli eventi costruita con un team di agenti AI",
+      description:
+        "Eventy mette su una mappa gli eventi di Torino e provincia, con giorno, orario, prezzo e luogo, raccolti ogni notte dai siti di teatri, locali, musei e Comuni. L'ho costruito in due settimane dirigendo un team di diciotto agenti AI, ognuno con il suo ruolo, e ho trattato la parte legale come una parte del prodotto: una fonte si accende solo dopo che un agente ne ha letto i termini d'uso e il robots.txt, e i divieti stanno scritti nel codice. È un sito installabile, e la stessa base diventa l'app per gli store.",
+      date: "2026-10",
+      tags: [
+        "Agenti AI",
+        "Claude Code",
+        "Next.js",
+        "TypeScript",
+        "MapLibre",
+        "OpenStreetMap",
+        "Supabase",
+        "Capacitor",
+        "PWA",
+        "Web scraping",
+        "GDPR",
+        "Vitest",
+      ],
+      slug: "eventy",
+      primaryMode: "human",
+      role: "Fondatore, Product Designer e orchestratore del team di agenti AI, progetto personale in test (2026).",
+      problem:
+        "A Torino gli eventi sono sparsi fra biglietterie, siti dei teatri, pagine dei Comuni e profili social, e per decidere cosa fare sabato si aprono cinque siti e poi si chiede nel gruppo. Volevo una mappa sola, con orari e prezzi veri. La difficoltà vera però non era tecnica: raccogliere dati dai siti di altri tocca le banche dati protette, il diritto d'autore su testi e foto, i termini d'uso di ogni sito e la privacy di chi usa l'app. Senza un ufficio legale alle spalle, è il punto in cui un progetto personale si ferma, o finisce in tribunale.",
+      process: [
+        "Il team — Ho scritto le istruzioni di un orchestratore e di diciotto agenti specializzati: ricerca utente, accessibilità, dati degli eventi, architettura e sicurezza, test, crescita, ricavi, SEO, privacy, un consulente legale e uno fiscale. Ogni richiesta passa dall'orchestratore agli agenti competenti, e vale una regola sola per tutti: chi implementa non si dà il voto, la verifica la fa un agente diverso da quello che ha scritto il lavoro.",
+        "Le skill — Gli agenti lavorano con 41 skill. Sedici le ho scritte io sulle esigenze del progetto, dal diritto dei dati al fisco di un'app, dal punteggio che decide se un'idea merita lo sviluppo al disegno di un esperimento. Le altre venticinque vengono da progetti open source: copiate a una versione fissa, con la loro licenza, e controllate da un agente di sicurezza in sola lettura prima di entrare nel progetto.",
+        "La catena legale — Una domanda legale non arriva a me con una risposta sola. Un agente scrive la bozza, un secondo la attacca cercando dove non regge, un terzo verifica una per una le norme, le sentenze e le linee guida citate. Ne sono usciti il registro dei trattamenti previsto dal GDPR, un controllo GDPR del sito voce per voce, un controllo legale prima dell'apertura ai tester e un registro delle fonti vietate. Con quei documenti mi sono confrontato con un avvocato.",
+        "I dati — Uno scraper notturno con una trentina di adattatori raccoglie gli eventi, li pulisce, toglie i doppioni e li aggancia ai 515 luoghi presi da OpenStreetMap. Prima di andare online ogni adattatore passa un gauntlet, un internet finto che riproduce le trappole delle pagine vere: il giorno sbagliato nell'indirizzo, il prezzo con la consumazione, i link alle biglietterie da non aprire, le serate già passate.",
+        "Il test con le persone — Prima di altro codice ho fissato un esperimento con i primi tester, con le soglie scritte in anticipo: almeno il 30% torna in una settimana successiva e si va avanti, sotto il 10% dopo tre weekend ci si ferma. Il test parte il 15 novembre 2026.",
+      ],
+      decisions: [
+        {
+          title: "Se un sito vieta la raccolta, i suoi dati non si usano, mai",
+          body: "Il divieto può stare nel robots.txt, nei termini d'uso, in un avviso o in un captcha, e ognuno basta. Il robots.txt vale anche per le API, e un server che non risponde vale come un divieto. Le fonti vietate sono in un file del codice che lo scraper legge prima di ogni richiesta, quindi non può visitarle neanche per sbaglio. Ho spento fonti che da sole portavano centinaia di eventi.",
+        },
+        {
+          title: "Un bot che dice chi è",
+          body: "Lo scraper si presenta come EventyBot, aspetta fra una richiesta e l'altra, non cambia identità e non aggira le protezioni anti-bot. Costa fonti e copertura. Un evento preso aggirando un blocco però è un evento che non potrei difendere.",
+        },
+        {
+          title: "Un evento sbagliato è peggio di uno mancante",
+          body: "Mai un orario, un prezzo o un «gratis» inventato: se un adattatore non è sicuro di un dato, il dato resta vuoto. Ogni settimana trenta eventi presi a caso vengono confrontati con la fonte, e gli errori devono restare sotto il 3%.",
+        },
+        {
+          title: "Le foto, riaperte dopo il parere dell'avvocato",
+          body: "Dal 1° novembre le immagini erano chiuse, salvo licenza. Dopo il confronto con l'avvocato ho aperto quelle di film e artisti pubblicate online, tranne dove il sito lo vieta, e ho lasciato chiuse le licenze non commerciali, le opere d'arte e il fotogiornalismo. Il parere per ora è orale, e le regole sono scritte in modo da richiudersi in una riga se quello scritto porrà condizioni.",
+        },
+        {
+          title: "Contare chi torna senza schedarlo",
+          body: "Per sapere se le persone tornano dovevo riconoscerle. Ogni tester riceve un link con un codice casuale, e conto solo chi tocca «Sì, ricordalo». Nessun IP salvato, i numeri sotto il cinque compaiono come «meno di 5», e la tabella che lega un codice a un nome resta sul mio computer e si cancella entro la fine del 2026.",
+        },
+      ],
+      outcomes: [
+        "413 commit fra il 26 ottobre e l'8 novembre 2026, con diciotto agenti e 41 skill, sedici delle quali scritte da me.",
+        "1.384 eventi sulla mappa l'8 novembre, da fonti con termini d'uso e robots.txt letti e annotati con indirizzo e data.",
+        "Più di mille test automatici, più il gauntlet che prova ogni adattatore contro le trappole delle pagine vere.",
+        "Registro dei trattamenti, controllo GDPR, controllo legale e registro delle fonti vietate, scritti prima dell'apertura ai tester e discussi con un avvocato.",
+        "Sito installabile in italiano e in inglese, con la stessa base pronta per App Store e Google Play.",
+      ],
+      learnings: [
+        "Con diciotto agenti il lavoro difficile non è far scrivere il codice, è decidere chi controlla chi. Ha retto tutto una regola: chi implementa non si dà il voto.",
+        "L'AI non sostituisce l'avvocato, cambia cosa gli porto. Non più una domanda generica, ma un fascicolo con le norme già verificate e le domande precise, e la consulenza risponde a quello che conta.",
+        "Un divieto scritto in un documento prima o poi si dimentica. Scritto nel codice, lo scraper non può ignorarlo.",
+      ],
+      automationsIntro:
+        "Eventy l'ha scritto un team di agenti AI che dirigo io, con regole su chi decide e chi controlla. Le righe con il badge AI usano un modello di linguaggio.",
+      automations: [
+        {
+          name: "Orchestratore",
+          kind: "Agente AI · Claude Code",
+          what: "Riceve ogni richiesta, la passa agli agenti competenti e tiene per me il registro delle decisioni e dei promemoria.",
+          ai: true,
+        },
+        {
+          name: "Catena legale e fiscale",
+          kind: "Tre agenti AI · Claude Code",
+          what: "Bozza, attacco alla bozza, verifica di ogni norma e sentenza citata. Una risposta arriva a me solo se ha retto a tutte e tre.",
+          ai: true,
+        },
+        {
+          name: "Agente privacy",
+          kind: "Agente AI · Claude Code",
+          what: "Legge termini d'uso e robots.txt di ogni fonte prima che si accenda, e ha diritto di veto sul codice e sui ricavi.",
+          ai: true,
+        },
+        {
+          name: "Agenti di prodotto",
+          kind: "Agenti AI · Claude Code",
+          what: "Ricerca utente, accessibilità, crescita, ricavi e SEO guardano la stessa decisione ognuno dal suo lato, e un avvocato del diavolo prova a demolirla prima che diventi codice.",
+          ai: true,
+        },
+        {
+          name: "Agenti di verifica",
+          kind: "Agenti AI · Claude Code",
+          what: "Test, review UX sui telefoni veri, caccia agli errori silenziosi e controllo di sicurezza, sempre su lavoro scritto da un altro agente.",
+          ai: true,
+        },
+        {
+          name: "Sedici skill scritte da me",
+          kind: "Skill AI · Claude Code",
+          what: "Diritto dei dati e delle banche dati, diritto d'autore, consumatori e intelligenza artificiale, fisco di un'app, punteggio prima dello sviluppo, disegno degli esperimenti, ricerca di eventi, traduzioni.",
+          ai: true,
+        },
+        {
+          name: "Venticinque skill open source",
+          kind: "Skill AI · Claude Code",
+          what: "Design, SEO, database, sicurezza e debugging, copiate a una versione fissa con la loro licenza e controllate prima di entrare.",
+          ai: true,
+        },
+        {
+          name: "Scraper notturno",
+          kind: "Node · TypeScript",
+          what: "Raccoglie, pulisce e deduplica gli eventi, e ferma una fonte al primo guasto senza far cadere il giro.",
+          ai: false,
+        },
+        {
+          name: "Gauntlet degli adattatori",
+          kind: "Vitest",
+          what: "Un internet finto e avvelenato, contro cui passa ogni adattatore prima di andare online.",
+          ai: false,
+        },
+      ],
+    },
+    {
       name: "Bambagia — UX/UI Design for a B2B Cosmetics Brand",
       description:
         "Per Bambagia Design Lab ho progettato il sito di un brand cosmetico che vende ai professionisti, dal wireframe al design system. Il sito poi l'avrebbe mantenuto lo studio, che lavora su Wix Studio, e così ho preparato con l'AI un ambiente di lavoro che produce soltanto pagine che in Wix si possono ricostruire, con le istruzioni per l'agente e gli MCP di Figma e di Wix.",

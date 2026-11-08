@@ -27,6 +27,9 @@ export const WORK_KNOLL_ICON: Record<string, string> = {
   "trip-runway": "multitool.webp", // uno script personale diventato prodotto
   "product-discovery": "flashlight.webp", // illuminare problemi complessi
   "music-agency": "megaphone.webp", // palco, voce, filiera
+  // Eventi, locandine, video nel feed: la macchina fotografica è il
+  // racconto di una serata, ed era l'unico oggetto ancora libero.
+  eventy: "camera.webp",
 };
 
 /** Case study senza voce in mappa: non resta senza oggetto sul tavolo. */

@@ -1671,6 +1671,130 @@ export const cvDataEn = {
       ],
     },
     {
+      name: "Eventy — An Events Map Built with a Team of AI Agents",
+      description:
+        "Eventy puts the events of Turin and its province on a map, with day, time, price and venue, collected every night from the websites of theatres, clubs, museums and town councils. I built it in two weeks by directing a team of eighteen AI agents, each with its own role, and I treated the legal side as part of the product: a source is switched on only after an agent has read its terms of use and its robots.txt, and the bans are written into the code. It is an installable website, and the same codebase becomes the app for the stores.",
+      date: "2026-10",
+      tags: [
+        "AI agents",
+        "Claude Code",
+        "Next.js",
+        "TypeScript",
+        "MapLibre",
+        "OpenStreetMap",
+        "Supabase",
+        "Capacitor",
+        "PWA",
+        "Web scraping",
+        "GDPR",
+        "Vitest",
+      ],
+      slug: "eventy",
+      primaryMode: "human",
+      role: "Founder, Product Designer and orchestrator of the AI agent team, personal project in testing (2026).",
+      problem:
+        "In Turin, events are scattered across ticketing platforms, theatre websites, council pages and social profiles, and deciding what to do on Saturday means opening five websites and then asking the group chat. I wanted a single map, with real times and prices. The real difficulty, though, was not technical: collecting data from other people's websites touches protected databases, copyright on texts and photos, each site's terms of use and the privacy of the people using the app. Without a legal department behind you, that is where a personal project stops, or ends up in court.",
+      process: [
+        "The team — I wrote the instructions for an orchestrator and eighteen specialised agents: user research, accessibility, event data, architecture and security, testing, growth, revenue, SEO, privacy, a legal advisor and a tax advisor. Every request goes from the orchestrator to the agents in charge, and one rule applies to all of them: whoever implements does not grade their own work, the check is done by a different agent from the one that wrote it.",
+        "The skills — The agents work with 41 skills. I wrote sixteen of them around the project's needs, from data law to the taxes of an app, from the score that decides whether an idea is worth building to the design of an experiment. The other twenty-five come from open source projects: copied at a pinned version, with their licence, and checked by a read-only security agent before entering the project.",
+        "The legal chain — A legal question never reaches me with a single answer. One agent writes the draft, a second attacks it looking for where it does not hold, a third checks every law, ruling and guideline it cites, one by one. The output was the record of processing activities the GDPR requires, an item-by-item GDPR review of the site, a legal review before opening to testers and a register of banned sources. I took those documents to a lawyer.",
+        "The data — A nightly scraper with about thirty adapters collects the events, cleans them, removes duplicates and attaches them to 515 venues taken from OpenStreetMap. Before going live, every adapter runs a gauntlet, a fake internet that reproduces the traps of real pages: the wrong day in the URL, the price that includes a drink, ticketing links not to be opened, evenings that already happened.",
+        "The test with people — Before writing more code I set up an experiment with the first testers, with the thresholds written in advance: if at least 30% come back in a later week, we go on, below 10% after three weekends, we stop. The test starts on 15 November 2026.",
+      ],
+      decisions: [
+        {
+          title: "If a site forbids collection, its data is never used",
+          body: "The ban can be in the robots.txt, in the terms of use, in a notice or in a captcha, and any one of them is enough. The robots.txt also applies to APIs, and a server that does not answer counts as a ban. Banned sources live in a file in the code that the scraper reads before every request, so it cannot visit them even by mistake. I switched off sources that alone brought in hundreds of events.",
+        },
+        {
+          title: "A bot that says who it is",
+          body: "The scraper introduces itself as EventyBot, waits between requests, does not change identity and does not get around anti-bot protections. It costs sources and coverage. An event taken by getting around a block, though, is an event I could not defend.",
+        },
+        {
+          title: "A wrong event is worse than a missing one",
+          body: "Never an invented time, price or «free»: if an adapter is not sure of a value, the value stays empty. Every week thirty random events are compared with their source, and errors must stay below 3%.",
+        },
+        {
+          title: "Photos, reopened after the lawyer's opinion",
+          body: "From 1 November images were closed unless licensed. After talking it through with the lawyer I opened those of films and artists published online, except where the site forbids it, and kept closed non-commercial licences, artworks and photojournalism. The opinion is oral for now, and the rules are written so they can close again in one line if the written one sets conditions.",
+        },
+        {
+          title: "Counting who comes back without profiling them",
+          body: "To know whether people come back I had to recognise them. Each tester gets a link with a random code, and I count only those who tap «Yes, remember me». No IP is stored, numbers below five show as «fewer than 5», and the table linking a code to a name stays on my computer and is deleted by the end of 2026.",
+        },
+      ],
+      outcomes: [
+        "413 commits between 26 October and 8 November 2026, with eighteen agents and 41 skills, sixteen of which I wrote.",
+        "1,384 events on the map on 8 November, from sources whose terms of use and robots.txt were read and logged with address and date.",
+        "More than a thousand automated tests, plus the gauntlet that tests every adapter against the traps of real pages.",
+        "Record of processing activities, GDPR review, legal review and register of banned sources, written before opening to testers and discussed with a lawyer.",
+        "Installable website in Italian and English, with the same codebase ready for the App Store and Google Play.",
+      ],
+      learnings: [
+        "With eighteen agents the hard work is not getting the code written, it is deciding who checks whom. One rule held everything together: whoever implements does not grade their own work.",
+        "AI does not replace the lawyer, it changes what I bring them. No longer a generic question, but a file with the laws already checked and precise questions, and the consultation answers what matters.",
+        "A ban written in a document gets forgotten sooner or later. Written in the code, the scraper cannot ignore it.",
+      ],
+      automationsIntro:
+        "Eventy was written by a team of AI agents that I direct, with rules on who decides and who checks. Rows with the AI badge use a language model.",
+      automations: [
+        {
+          name: "Orchestrator",
+          kind: "AI agent · Claude Code",
+          what: "Takes every request, hands it to the agents in charge and keeps the log of decisions and reminders for me.",
+          ai: true,
+        },
+        {
+          name: "Legal and tax chain",
+          kind: "Three AI agents · Claude Code",
+          what: "Draft, attack on the draft, check of every law and ruling cited. An answer reaches me only if it survived all three.",
+          ai: true,
+        },
+        {
+          name: "Privacy agent",
+          kind: "AI agent · Claude Code",
+          what: "Reads the terms of use and robots.txt of every source before it is switched on, and has a veto over code and revenue.",
+          ai: true,
+        },
+        {
+          name: "Product agents",
+          kind: "AI agents · Claude Code",
+          what: "User research, accessibility, growth, revenue and SEO each look at the same decision from their side, and a devil's advocate tries to tear it down before it becomes code.",
+          ai: true,
+        },
+        {
+          name: "Verification agents",
+          kind: "AI agents · Claude Code",
+          what: "Tests, UX review on real phones, hunting for silent failures and security checks, always on work written by another agent.",
+          ai: true,
+        },
+        {
+          name: "Sixteen skills I wrote",
+          kind: "AI skills · Claude Code",
+          what: "Data and database law, copyright, consumer and artificial intelligence law, taxes of an app, a score before development, experiment design, event search, translations.",
+          ai: true,
+        },
+        {
+          name: "Twenty-five open source skills",
+          kind: "AI skills · Claude Code",
+          what: "Design, SEO, databases, security and debugging, copied at a pinned version with their licence and checked before entering.",
+          ai: true,
+        },
+        {
+          name: "Nightly scraper",
+          kind: "Node · TypeScript",
+          what: "Collects, cleans and deduplicates the events, and stops a source at the first failure without bringing down the run.",
+          ai: false,
+        },
+        {
+          name: "Adapter gauntlet",
+          kind: "Vitest",
+          what: "A fake, poisoned internet that every adapter has to get through before going live.",
+          ai: false,
+        },
+      ],
+    },
+    {
       name: "Bambagia — UX/UI Design for a B2B Cosmetics Brand",
       description:
         "For Bambagia Design Lab I designed the website of a cosmetics brand that sells to professionals, from wireframes to design system. The studio, which works in Wix Studio, would then maintain the site, so I used AI to set up a working environment that only produces pages that can be rebuilt in Wix, with the agent's instructions and the Figma and Wix MCPs.",

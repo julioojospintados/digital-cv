@@ -36,6 +36,7 @@ export const CASE_STUDY_SLUGS = [
   "trip-runway",
   "product-discovery",
   "music-agency",
+  "eventy",
 ] as const;
 export type CaseStudySlug = (typeof CASE_STUDY_SLUGS)[number];
 
