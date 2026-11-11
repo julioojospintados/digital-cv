@@ -49,7 +49,17 @@ Il sito non deve "elencare", deve **"dimostrare"**.
 ## I Tre Profili Target — Job Hunting
 
 Il sito **non è un portfolio sperimentale**: è uno strumento attivo di ricerca lavoro.
-Giulio Occhipinti è un Frontend Developer con ~12 anni di esperienza.
+Giulio Occhipinti è Frontend Developer dal luglio 2019. I periodi, presi da `src/data/cv.ts`:
+
+| Periodo | Dove | Ruolo |
+| ------- | ---- | ----- |
+| 07/2019 – 03/2021 | Consoft (Rai Pubblicità, Intesa San Paolo) | Frontend Developer |
+| 04/2021 – 03/2022 | Forge Lab (remoto, Los Angeles) | Frontend Developer |
+| 04/2021 – oggi | ALTEN Italia (Intesa Sanpaolo, Aruba, progetto interno) | Frontend Developer & UX/UI Design System |
+
+Prima del 2019 lavori diversi, fuori dallo sviluppo software (fotografia, teatro, eventi, commercio): contano come percorso, non come anni di frontend.
+
+**Regola sugli anni di esperienza:** non si scrivono a memoria e non si copiano da questa skill o da un testo vecchio. Si contano dalla `startDate` in `src/data/cv.ts` alla data di oggi e si arrotondano per difetto (a novembre 2026: più di sette anni di frontend, più di cinque con ALTEN). Un numero che non torna con `cv.ts` è un errore, anche se suona meglio.
 
 **Il sito deve convincere questi tre profili in ≤ 3 secondi:**
 
