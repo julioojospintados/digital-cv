@@ -221,10 +221,31 @@ describe("orderSkillsForMode", () => {
 // progetto: sposta un progetto nell'array e il test cade prima del push.
 describe("PROJ_CARD_META — le chiavi puntano ai progetti giusti", () => {
   const ATTESI: Record<number, { it: string; en: string }> = {
-    6: { it: 'Film "Double"', en: 'Film "Double"' },
-    10: { it: "Veni Vidi Vinyl", en: "Veni Vidi Vinyl" },
-    12: { it: "Poesia", en: "Poetry" },
+    9: { it: 'Film "Double"', en: 'Film "Double"' },
+    13: { it: "Veni Vidi Vinyl", en: "Veni Vidi Vinyl" },
+    15: { it: "Poesia", en: "Poetry" },
   };
+
+  // Le due card di progetto fuori dal cluster personale: agents-environment
+  // su /ai e Fisco su /tech.
+  const ALTRI: Record<number, { it: string; en: string }> = {
+    7: {
+      it: "agents-environment — Libreria di skill e agenti per Claude Code",
+      en: "agents-environment — A library of skills and agents for Claude Code",
+    },
+    8: {
+      it: "Fisco — Tasse e contributi della partita IVA",
+      en: "Fisco — Taxes and contributions for Italian freelancers",
+    },
+  };
+
+  for (const [chiave, nome] of Object.entries(ALTRI)) {
+    it(`${chiave} → ${nome.it}`, () => {
+      expect(PROJ_CARD_META[Number(chiave)]).toBeDefined();
+      expect(IT.projects[Number(chiave)]?.name).toBe(nome.it);
+      expect(EN.projects[Number(chiave)]?.name).toBe(nome.en);
+    });
+  }
 
   for (const [chiave, nome] of Object.entries(ATTESI)) {
     it(`${chiave} → ${nome.it}`, () => {

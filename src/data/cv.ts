@@ -2097,6 +2097,65 @@ export const cvData = {
       ],
     },
     {
+      name: "Eventy — Gli eventi del Piemonte su una mappa",
+      description:
+        "Ho progettato e sviluppato Eventy, un sito che si installa come un'app e mette su una mappa gli eventi di Torino e del Piemonte, con data, ora e luogo. Ogni notte uno scraper raccoglie gli eventi solo dalle fonti che lo permettono. Con Capacitor lo stesso codice diventa l'app per App Store e Google Play. È un progetto personale, non commerciale, in prova con i primi tester.",
+      url: "https://eventy-virid.vercel.app",
+      date: "2026-10",
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "MapLibre",
+        "OpenStreetMap",
+        "PWA",
+        "Capacitor",
+        "Supabase",
+        "PostgreSQL",
+        "Vitest",
+        "Claude Code",
+      ],
+      slug: "eventy",
+      primaryMode: "creative",
+      role: "Ideatore, designer e sviluppatore, progetto personale non commerciale (2026).",
+      problem:
+        "A Torino quello che succede stasera è sparso fra biglietterie, siti dei locali, profili Instagram e gruppi WhatsApp. Le app che lo raccolgono coprono poco il Piemonte, oppure mostrano orari e prezzi che non sono più quelli veri. Io volevo una cosa sola: aprire un link arrivato in chat e capire in un minuto cosa c'è stasera, con ora e luogo certi.",
+      process: [
+        "Ricerca — Prima di mandare il link a qualcuno ho controllato se il catalogo bastava. Ho chiesto a 14 persone dove erano uscite nei weekend precedenti e ho contato quante di quelle uscite Eventy avrebbe mostrato. Era fra il 6 e il 24%, sotto la soglia di stop del 50% che avevo fissato prima. Mancavano i circoli ARCI, i piccoli locali, le sagre e la provincia. E solo 2 persone su 13 scoprivano cosa fare da un sito o da un'app: le altre lo sapevano dagli amici o dai gruppi WhatsApp.",
+        "Fonti — Ho rimandato il test e ho lavorato sulle fonti. Ogni sito ha il suo adattatore, i luoghi vengono da OpenStreetMap, 515 in Piemonte, e lo scraper si presenta come EventyBot e rispetta il robots.txt. Le pagine senza dati strutturati le legge l'AI in sessione, solo per estrarre fatti: titolo, data, ora e luogo. Le descrizioni non le scrive mai.",
+        "Interfaccia — La home si apre sulla mappa di Torino, con un punto che si accende per ogni evento di stasera. L'ho scelta fra tre schizzi perché le persone si attivavano appena vedevano la mappa, mentre dalla vecchia home uno sconosciuto non capiva cos'era Eventy. I preferiti funzionano senza account e restano sul telefono. Se il browser non regge la mappa, al suo posto c'è un disegno in SVG con il confine vero del Piemonte e un punto per ogni locale.",
+        "Qualità dei dati — Gli errori li cerca un Gauntlet Loop: gli adattatori veri girano contro un internet finto, una volta pulito e una volta avvelenato. Ha trovato due serate diverse, nello stesso locale e nello stesso giorno, fuse in una sola. Adesso due eventi con più di 45 minuti di differenza restano separati. Un «14 agosto» letto a ottobre diventava agosto dell'anno dopo, quindi una data senza anno vale solo entro 150 giorni.",
+        "Validazione — Il test con i primi tester ha le soglie scritte prima di partire. Ognuno riceve un link personale, e il ritorno si conta solo dopo un sì esplicito, senza indirizzo IP. Se più del 30% torna in un'altra settimana, il link passa agli amici degli amici. Sotto il 10% dopo tre weekend, smetto di scrivere codice nuovo e rivedo il piano.",
+      ],
+      decisions: [
+        {
+          title: "Meglio mancante che sbagliato",
+          body: "I prezzi raccolti a volte sono sbagliati, e un prezzo sbagliato fa più danni di un prezzo che manca. Li ho tolti da mappa, liste e schede: restano solo nella pagina dell'evento, con la nota «indicativo». «Gratis» compare solo se la fonte non mette condizioni. Con «per i soci» o «fino alle 23» il prezzo diventa sconosciuto, e molte serate dei circoli ARCI hanno perso l'etichetta. Era giusto così.",
+        },
+        {
+          title: "1.104 eventi su 1.314, tolti in un giorno",
+          body: "La regola l'ho scritta così: se un sito vieta la raccolta dei dati, quei dati non si usano, mai. Ho fatto rileggere i termini d'uso di ogni fonte e ho spento quelle che la vietavano o che mettevano un captcha. Dal sito sono spariti 1.104 eventi su 1.314. Il catalogo è ripartito da 210, ed è cresciuto di nuovo solo con fonti lecite.",
+        },
+        {
+          title: "MapLibre al posto di Google Maps",
+          body: "MapLibre con le tessere di OpenFreeMap non chiede chiavi né carta di credito, e un caricamento della mappa non costa niente. Ho perso foto e recensioni dei locali, che a Eventy non servivano. In cambio i crediti di OpenStreetMap devono restare sempre visibili: è una riga in fondo alla mappa.",
+        },
+        {
+          title: "Un codice per sito e app",
+          body: "Il sito è in Next.js, e l'app per gli store è un guscio Capacitor che carica il sito vero. Le pagine degli eventi le genera il server, quindi un link mandato su WhatsApp arriva con l'anteprima giusta: cosa, quando, dove e quanto costa. Nell'app concorrente che avevo studiato era proprio quello il punto debole, e da quell'anteprima passa la scelta del gruppo.",
+        },
+      ],
+      outcomes: [
+        "Eventy è online come sito installabile, con mappa, calendario, filtri, pagina dei cinema e un'area di amministrazione per correggere gli eventi a mano.",
+        "Il Gauntlet Loop, su 60 percorsi, ha ritrovato il 100% degli eventi nel mondo pulito e il 95,3% in quello avvelenato, senza inventarne nessuno.",
+        "I cinema sono passati da 6 a 14 sale e da 272 a 814 proiezioni lette in una notte. Una riga si scarta se giorno della settimana, data e ora non coincidono.",
+      ],
+      learnings: [
+        "L'audit di copertura mi ha detto che il catalogo non bastava prima che me lo dicessero i tester, e senza bruciare la loro prima impressione.",
+        "Una regola legale vale quando sta nel codice. Spegnere una fonte non toglieva i suoi eventi già raccolti: me ne sono accorto rileggendo i dati, e adesso le fonti vietate stanno in un elenco che lo scraper legge prima di partire.",
+        "Le persone scelgono cosa fare nei gruppi WhatsApp, quindi l'anteprima di un link conta quanto la home.",
+      ],
+    },
+    {
       name: "Bambagia — UX/UI Design for a B2B Cosmetics Brand",
       description:
         "Per Bambagia Design Lab ho progettato il sito di un brand cosmetico che vende ai professionisti, dal wireframe al design system. Il sito poi l'avrebbe mantenuto lo studio, che lavora su Wix Studio, e così ho preparato con l'AI un ambiente di lavoro che produce soltanto pagine che in Wix si possono ricostruire, con le istruzioni per l'agente e gli MCP di Figma e di Wix.",
@@ -2411,6 +2470,34 @@ export const cvData = {
       learnings: [
         "La ricerca qualitativa funziona anche fuori dal software. Ho intervistato l'agenzia come si intervistano gli utenti, e le proposte sono andate a segno al primo colpo.",
         "Un canale vale per le conversazioni che apre con le persone giuste. I follower vengono dopo.",
+      ],
+    },
+    {
+      name: "agents-environment — Libreria di skill e agenti per Claude Code",
+      description:
+        "Prima di partire con un progetto consulto questa libreria e la faccio consultare a Claude, così l'ambiente di lavoro è pronto dal primo giorno. L'ho creata per conservare e catalogare le skill e gli agenti che uso: oggi sono 160 skill e 30 agenti. Alcuni li ho scritti io, gli altri li ho presi da progetti pubblici dopo un controllo di sicurezza e di licenza. Ho scritto io tutta la parte legale e fiscale: cinque skill di diritto e tre di fisco, i consulenti legale e fiscale, un agente che attacca ogni risposta e uno che apre la fonte ufficiale di ogni norma citata. Sono miei anche ppoc-score, il punteggio con cui decido se un'idea merita codice, gauntlet-loop, ux-reviewer e devils-advocate.",
+      date: "2026-10",
+      tags: [
+        "Claude Code",
+        "Agenti AI",
+        "Prompt engineering",
+        "Sicurezza",
+        "Diritto digitale",
+        "Fisco",
+      ],
+    },
+    {
+      name: "Fisco — Tasse e contributi della partita IVA",
+      description:
+        "Ho progettato e sviluppato un calcolatore per chi ha una partita IVA individuale, anche accanto a uno stipendio: dice quanto va allo Stato e quanto resta, anno per anno, con il calendario dei versamenti e i codici F24. Confronta forfettario al 5%, forfettario al 15% e ordinario sugli stessi incassi, e mostra le detrazioni che si perdono sullo stipendio, un costo che di solito si scopre in dichiarazione. Le fatture elettroniche entrano dai file XML, mentre PDF e foto si leggono nel browser con il riconoscimento del testo, e nessun file lascia il dispositivo. È JavaScript senza dipendenze da installare, da riga di comando o come pagina web, e fa una stima per decidere, non una consulenza.",
+      date: "2026-11",
+      tags: [
+        "JavaScript",
+        "Node.js",
+        "pdf.js",
+        "Tesseract.js",
+        "Fatturazione elettronica",
+        "Fisco",
       ],
     },
     {

@@ -1671,6 +1671,65 @@ export const cvDataEn = {
       ],
     },
     {
+      name: "Eventy — Piedmont's events on a map",
+      description:
+        "I designed and built Eventy, a website that installs like an app and puts the events of Turin and Piedmont on a map, with date, time and place. Every night a scraper collects the events, only from the sources that allow it. With Capacitor the same code becomes the app for the App Store and Google Play. It is a personal, non-commercial project, being tested with its first testers.",
+      url: "https://eventy-virid.vercel.app",
+      date: "2026-10",
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "MapLibre",
+        "OpenStreetMap",
+        "PWA",
+        "Capacitor",
+        "Supabase",
+        "PostgreSQL",
+        "Vitest",
+        "Claude Code",
+      ],
+      slug: "eventy",
+      primaryMode: "creative",
+      role: "Creator, designer and developer, personal non-commercial project (2026).",
+      problem:
+        "In Turin, what is on tonight is scattered across ticket sites, venue websites, Instagram profiles and WhatsApp groups. The apps that collect it barely cover Piedmont, or show times and prices that are no longer the real ones. I wanted one thing: open a link someone sent in a chat and know in a minute what is on tonight, with a certain time and place.",
+      process: [
+        "Research — Before sending the link to anyone, I checked whether the catalogue was enough. I asked 14 people where they had gone out on the previous weekends and counted how many of those outings Eventy would have shown. It was between 6 and 24%, below the 50% stop threshold I had set in advance. ARCI clubs, small venues, village fairs and the province were missing. And only 2 people out of 13 found out what to do from a website or an app: the others heard it from friends or WhatsApp groups.",
+        "Sources — I postponed the test and worked on the sources. Every site has its own adapter, the venues come from OpenStreetMap, 515 in Piedmont, and the scraper identifies itself as EventyBot and respects robots.txt. Pages without structured data are read by the AI during a session, only to extract facts: title, date, time and place. It never writes descriptions.",
+        "Interface — The home page opens on the map of Turin, with a dot lighting up for every event tonight. I chose it among three sketches because people got going as soon as they saw the map, while on the old home page a stranger could not tell what Eventy was. Favourites work without an account and stay on the phone. If the browser cannot handle the map, an SVG drawing takes its place, with Piedmont's real border and a dot for every venue.",
+        "Data quality — Errors are hunted by a Gauntlet Loop: the real adapters run against a fake internet, once clean and once poisoned. It found two different nights, at the same venue on the same day, merged into one. Now two events more than 45 minutes apart stay separate. A «14 August» read in October became August of the following year, so a date without a year is only valid within 150 days.",
+        "Validation — The test with the first testers has its thresholds written before it starts. Each person gets a personal link, and a return is counted only after an explicit yes, with no IP address. If more than 30% come back in a later week, the link goes to friends of friends. Below 10% after three weekends, I stop writing new code and rethink the plan.",
+      ],
+      decisions: [
+        {
+          title: "Better missing than wrong",
+          body: "Collected prices are sometimes wrong, and a wrong price does more harm than a missing one. I removed them from the map, the lists and the cards: they stay only on the event page, marked «indicative». «Free» appears only when the source sets no conditions. With «members only» or «until 11pm» the price becomes unknown, and many ARCI club nights lost the label. That was right.",
+        },
+        {
+          title: "1,104 events out of 1,314, removed in one day",
+          body: "I wrote the rule like this: if a site forbids collecting its data, that data is not used, ever. I had the terms of use of every source read again and switched off those that forbade it or put up a captcha. 1,104 events out of 1,314 disappeared from the site. The catalogue restarted from 210, and grew again only with lawful sources.",
+        },
+        {
+          title: "MapLibre instead of Google Maps",
+          body: "MapLibre with OpenFreeMap tiles asks for no key and no credit card, and loading the map costs nothing. I lost the venues' photos and reviews, which Eventy did not need. In exchange, the OpenStreetMap credits must always stay visible: it is one line at the bottom of the map.",
+        },
+        {
+          title: "One codebase for site and app",
+          body: "The site is built with Next.js, and the store app is a Capacitor shell that loads the real site. Event pages are generated on the server, so a link sent on WhatsApp arrives with the right preview: what, when, where and how much. That was exactly the weak point of the competing app I had studied, and the group decides from that preview.",
+        },
+      ],
+      outcomes: [
+        "Eventy is online as an installable site, with a map, a calendar, filters, a cinema page and an admin area to fix events by hand.",
+        "Over 60 runs, the Gauntlet Loop found 100% of the events in the clean world and 95.3% in the poisoned one, without inventing any.",
+        "Cinemas went from 6 to 14 screens and from 272 to 814 showings read in one night. A row is discarded if weekday, date and time do not match.",
+      ],
+      learnings: [
+        "The coverage audit told me the catalogue was not enough before the testers did, and without burning their first impression.",
+        "A legal rule counts when it lives in the code. Switching off a source did not remove the events it had already collected: I noticed by rereading the data, and now forbidden sources sit in a list the scraper reads before it starts.",
+        "People choose what to do in WhatsApp groups, so a link's preview matters as much as the home page.",
+      ],
+    },
+    {
       name: "Bambagia — UX/UI Design for a B2B Cosmetics Brand",
       description:
         "For Bambagia Design Lab I designed the website of a cosmetics brand that sells to professionals, from wireframes to design system. The studio, which works in Wix Studio, would then maintain the site, so I used AI to set up a working environment that only produces pages that can be rebuilt in Wix, with the agent's instructions and the Figma and Wix MCPs.",
@@ -1986,6 +2045,20 @@ export const cvDataEn = {
         "Qualitative research works outside software too. I interviewed the agency the way you interview users, and the proposals hit the mark the first time.",
         "A channel is worth the conversations it opens with the right people. Followers come after.",
       ],
+    },
+    {
+      name: "agents-environment — A library of skills and agents for Claude Code",
+      description:
+        "Before starting a project I check this library and have Claude check it too, so the working environment is ready from day one. I built it to keep and catalogue the skills and agents I use: today there are 160 skills and 30 agents. Some I wrote myself, the others I took from public projects after a security and licence review. I wrote the whole legal and tax section: five law skills and three tax skills, the legal and tax advisers, an agent that attacks every answer and one that opens the official source of every rule cited. Also mine are ppoc-score, the score I use to decide whether an idea deserves code, gauntlet-loop, ux-reviewer and devils-advocate.",
+      date: "2026-10",
+      tags: ["Claude Code", "AI agents", "Prompt engineering", "Security", "Digital law", "Tax"],
+    },
+    {
+      name: "Fisco — Taxes and contributions for Italian freelancers",
+      description:
+        "I designed and built a calculator for people with an Italian sole-trader VAT number, even alongside a salary: it shows how much goes to the State and how much is left, year by year, with the payment calendar and the F24 codes. It compares the flat-rate scheme at 5%, at 15% and the ordinary scheme on the same income, and shows the salary deductions that get lost, a cost people usually discover only when filing their return. E-invoices come in from their XML files, while PDFs and photos are read in the browser with text recognition, and no file leaves the device. It is JavaScript with nothing to install, from the command line or as a web page, and it makes an estimate for deciding, not tax advice.",
+      date: "2026-11",
+      tags: ["JavaScript", "Node.js", "pdf.js", "Tesseract.js", "E-invoicing", "Tax"],
     },
     {
       name: 'Film "Double"',

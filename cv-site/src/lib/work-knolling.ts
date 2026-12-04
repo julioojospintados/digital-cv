@@ -18,6 +18,9 @@
  */
 export const WORK_KNOLL_ICON: Record<string, string> = {
   "digital-cv": "laptop.webp", // il lavoro digitale, il codice
+  // Le serate si raccontano in foto, e una parte degli eventi arriva da
+  // locandine fotografate: la macchina fotografica è l'uscita e la fonte.
+  eventy: "camera.webp",
   // Il brand è cosmetica naturale e la direzione scelta si chiama Nature
   // Professional: la pianta è il prodotto e l'atmosfera insieme.
   bambagia: "plant.webp",

@@ -68,6 +68,10 @@ export interface ExpClusterDef {
  * Spostati di nuovo il 2026-10-22 (4→6, 8→10, 10→12), questa volta di
  * proposito: i case study Bambagia e Looking for Flights sono entrati prima
  * di Trip-Runway, perché l'ordine di cvData.projects è l'ordine di /work.
+ * Spostati ancora il 2026-12-04 (6→9, 10→13, 12→15): il case study Eventy
+ * è entrato dopo il Digital CV, agents-environment e Fisco dopo Music
+ * Agency. Queste due hanno qui le loro chiavi (7 e 8) perché compaiono come
+ * card nei cluster `human` e `tech`.
  *
  * Il controllo che impedisce il bis è in cv-view-model.test.ts: verifica per
  * NOME che ogni chiave punti al progetto giusto. Se sposti un progetto in
@@ -82,8 +86,28 @@ export const PROJ_CARD_META: Record<
     location?: Localized;
   }
 > = {
+  // agents-environment — la libreria di skill e agenti (2026-12-04)
+  7: {
+    role: {
+      it: "Autore e curatore della libreria",
+      en: "Author and curator of the library",
+    },
+    startYear: "2026",
+    endYear: "present",
+    location: { it: "Torino", en: "Turin" },
+  },
+  // Fisco — il calcolatore della partita IVA (2026-12-04)
+  8: {
+    role: {
+      it: "Ideatore e sviluppatore, progetto personale",
+      en: "Creator and developer, personal project",
+    },
+    startYear: "2026",
+    endYear: "present",
+    location: { it: "Torino", en: "Turin" },
+  },
   // Film "Double" — prodotto a Torino da Filmine, proiettato a San Francisco
-  6: {
+  9: {
     role: {
       it: "Attore deuteragonista, produzione Filmine",
       en: "Deuteragonist actor, produced by Filmine",
@@ -93,7 +117,7 @@ export const PROJ_CARD_META: Record<
     location: { it: "Torino · San Francisco", en: "Turin · San Francisco" },
   },
   // Veni Vidi Vinyl
-  10: {
+  13: {
     role: { it: "Co-ideatore della serata", en: "Co-creator of the night" },
     startYear: "2017",
     endYear: "2018",
@@ -101,7 +125,7 @@ export const PROJ_CARD_META: Record<
   },
   // Poesia — dal 2011 a oggi (Giulio, 2026-10-14). "present" diventa
   // «oggi» / «present» in cv-view-model.ts, come per le esperienze in corso.
-  12: {
+  15: {
     role: { it: "Poeta", en: "Poet" },
     startYear: "2011",
     endYear: "present",
@@ -121,6 +145,10 @@ export const EXP_CLUSTER_DEFS: ExpClusterDef[] = [
       { exp: 2 }, // ALTEN Italia
       { exp: 0 }, // Progetto Interno — gestionale
       { exp: 1 }, // Digital CV
+      // Fisco: calcolatore in JavaScript, fatture lette da XML, PDF e foto.
+      // Sta qui e non su /ai: l'AI ha aiutato a scriverlo, ma il prodotto
+      // è un calcolo, non un uso dell'AI.
+      { proj: 8 },
       { exp: 5 }, // ForgeLab
       { exp: 6 }, // Consoft
     ],
@@ -182,6 +210,10 @@ export const EXP_CLUSTER_DEFS: ExpClusterDef[] = [
     refs: [
       { exp: 0, facet: "human" }, // Progetto Interno — layer MCP
       { exp: 1, facet: "human" }, // Digital CV — AI workflow
+      // agents-environment: la libreria da cui parte ogni progetto. Accanto
+      // al Digital CV perché è la stessa prova, il metodo di lavoro con l'AI,
+      // vista dal lato dell'attrezzatura.
+      { proj: 7 },
       // ALTEN entra in questa lente il 2026-08-26. Aveva il solo facet
       // `creative` (il design system di Aruba), quindi su /ai il datore di
       // lavoro attuale — l'esperienza più lunga del CV — semplicemente non
@@ -201,9 +233,9 @@ export const EXP_CLUSTER_DEFS: ExpClusterDef[] = [
     openForModes: [],
     refs: [
       { exp: 8 }, // Presentatore & Live Host
-      { proj: 6 }, // Film "Double" — era 4, vedi l'avviso su PROJ_CARD_META
-      { proj: 10 }, // Veni Vidi Vinyl — era 8
-      { proj: 12 }, // Poesia — era 10
+      { proj: 9 }, // Film "Double" — era 6, vedi l'avviso su PROJ_CARD_META
+      { proj: 13 }, // Veni Vidi Vinyl — era 10
+      { proj: 15 }, // Poesia — era 12
       { exp: 23 }, // B-Teatro — attore e improvvisatore (2013–2019)
       { exp: 15 }, // B-Teatro — tecnico audio-visivo (2014–2018)
       { exp: 14 }, // None Teatro — insegnante di impro

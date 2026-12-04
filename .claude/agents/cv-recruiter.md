@@ -186,7 +186,7 @@ Nessun campo oltre a questi. `gdprFooter` e `_meta` sono gli unici opzionali. `_
 }
 ```
 
-In `works`, `slug` è uno fra `digital-cv`, `trip-runway`, `product-discovery`, `music-agency`: mai un indirizzo. Il link, nella lingua del CV (`/work/…` in italiano, `/en/work/…` in inglese), lo costruisce il template; uno slug sconosciuto ripiega sull'indice dei lavori.
+In `works`, `slug` è uno fra `digital-cv`, `eventy`, `bambagia`, `looking-for-flights`, `trip-runway`, `product-discovery`, `music-agency` (l'elenco vero è `CASE_STUDY_SLUGS` in `scripts/cv-pdf-template.ts`): mai un indirizzo. Il link, nella lingua del CV (`/work/…` in italiano, `/en/work/…` in inglese), lo costruisce il template; uno slug sconosciuto ripiega sull'indice dei lavori.
 
 `bullets`, `title`, `sub` ed `earlier` accettano `<b>...</b>` inline per il grassetto (coerente col resto del template).
 

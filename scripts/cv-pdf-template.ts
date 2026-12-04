@@ -31,6 +31,7 @@ export const SITE = "https://giulio-occhipinti.com";
  */
 export const CASE_STUDY_SLUGS = [
   "digital-cv",
+  "eventy",
   "bambagia",
   "looking-for-flights",
   "trip-runway",
