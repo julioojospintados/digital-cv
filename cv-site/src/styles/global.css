@@ -562,6 +562,61 @@ html {
      Le singole card e componenti gestiscono le proprie transition. */
 }
 
+/* ── Niente lampo azzurro al tocco (2026-12-04) ──────────────────────────
+   Chrome su Android dipinge sopra a ogni link toccato un rettangolo
+   rgba(51,181,229,.4) — il colore di sistema, non uno del sito. Sulle card
+   di /work si vedeva per ~330ms prima del cambio pagina: un riquadro azzurro
+   su fondo ottanio, poi la sigla che vola. Misurato con Playwright, non c'era
+   una regola che lo togliesse in tutto il sito. Al suo posto ogni comando ha
+   una pressione del sito: quella propria dove c'è (lc-btn, work-back,
+   lh-cta…), altrimenti quella di base qui sotto. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Pressione di base ───────────────────────────────────────────────────
+   Per i comandi che non ne hanno una loro. `:where` e non le classi nude:
+   specificità zero, così ogni `:active` scritto nel foglio del componente
+   vince sempre su questo. Stesso principio del pressed dei bottoni: tattile,
+   non cromatico — si stringe, non si scurisce, e nessun contrasto cambia
+   mentre lo si tiene premuto. 0,99 sulle superfici larghe (a 0,97 una card
+   da 600px si ritira di 9px per lato e si legge come un salto), 0,97 sui
+   comandi piccoli. Sui link sottolineati la sottolineatura si ispessisce:
+   è l'unico riscontro che resta a movimento ridotto, e l'unico possibile
+   su un link inline, dove transform non si applica. */
+:where(.lh-index__item, .lh-scroll, .memory-photo-btn, .lc-job__summary, .lc-lane__head):active {
+  transform: scale(0.99);
+}
+
+:where(.lc-bar__home, .lh-mark, .lh-section__more, .nf-link, .skip-link, .work-cta__link):active,
+:where(a:not([class]), .lc-contacts__in):active {
+  transform: scale(0.97);
+}
+
+:where(a:not([class]), .lc-contacts__in, .lh-section__more, .privacy-link):active {
+  text-decoration-thickness: var(--line-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .lh-index__item,
+    .lh-scroll,
+    .memory-photo-btn,
+    .lc-job__summary,
+    .lc-lane__head,
+    .lc-bar__home,
+    .lh-mark,
+    .lh-section__more,
+    .nf-link,
+    .skip-link,
+    .work-cta__link,
+    a:not([class]),
+    .lc-contacts__in
+  ):active {
+    transform: none;
+  }
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);
@@ -879,7 +934,14 @@ body {
    abbastanza massa da leggersi: la sigla in filigrana, il nome, il
    descrittore e il ruolo sono le quattro cose che esistono IDENTICHE sulle
    due pagine, quindi sono quattro morph veri e nessuna dissolvenza fra cose
-   diverse. La sigla e' quella che porta il peso — e' l oggetto grande, ed e'
+   diverse.
+
+   Il ruolo non vola più, dal 2026-12-04: identico nel testo, ma non nel
+   carattere — sans sulla card, mono nella testata. Il morph scala una
+   fotografia, non ricompone le lettere, quindi a metà volo si vedevano due
+   ruoli sovrapposti in due font. Ripreso a 1366×768 e a 390×844 con
+   Playwright: era la cosa più sporca del passaggio. Ora taglia con la
+   pagina, come i tag. Restano tre nomi. La sigla e' quella che porta il peso — e' l oggetto grande, ed e'
    il posto di questa pagina nella grammatica del sito: un oggetto attraversa,
    il resto taglia, esattamente come fra l ingresso e la lente.
 
@@ -894,10 +956,7 @@ body {
 ::view-transition-new(case-title),
 ::view-transition-group(case-tagline),
 ::view-transition-old(case-tagline),
-::view-transition-new(case-tagline),
-::view-transition-group(case-role),
-::view-transition-old(case-role),
-::view-transition-new(case-role) {
+::view-transition-new(case-tagline) {
   animation-duration: var(--duration-page);
   animation-timing-function: var(--ease-flight);
 }

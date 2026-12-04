@@ -1956,8 +1956,8 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
             >{" "}
             {
               it
-                ? "È ombra interna più scala, mai uno scurimento del riempimento: scurire toglierebbe contrasto all'etichetta proprio mentre la si preme, e il margine buono varia da un accento all'altro — un valore unico che regga su tutti non esiste. Così invece nessun rapporto di contrasto cambia fra default e pressed."
-                : "It is an inner shadow plus a scale, never a darkening of the fill: darkening would cost the label contrast exactly while it is being pressed, and the safe margin varies from one accent to the next — a single value that holds for all of them does not exist. This way no contrast ratio changes between default and pressed."
+                ? "È ombra interna più scala, mai uno scurimento del riempimento: scurire toglierebbe contrasto all'etichetta proprio mentre la si preme, e il margine buono varia da un accento all'altro — un valore unico che regga su tutti non esiste. Così invece nessun rapporto di contrasto cambia fra default e pressed. Dal 2026-12-04 ce l'ha ogni comando del sito: il lampo azzurro che Chrome dipinge al tocco è tolto in global.css, e chi non ha una pressione sua prende quella di base, sempre in global.css con specificità zero — scala 0,99 sulle superfici larghe, 0,97 sui comandi piccoli, sottolineatura più spessa sui link nel testo, l'unico riscontro che resta a movimento ridotto."
+                : "It is an inner shadow plus a scale, never a darkening of the fill: darkening would cost the label contrast exactly while it is being pressed, and the safe margin varies from one accent to the next — a single value that holds for all of them does not exist. This way no contrast ratio changes between default and pressed. Since 2026-12-04 every control on the site has one: the blue flash Chrome paints on tap is removed in global.css, and whatever has no press of its own takes the base one, also in global.css with zero specificity — scale 0.99 on wide surfaces, 0.97 on small controls, a thicker underline on links in running text, the only feedback left under reduced motion."
             }
           </p>
         </div>
@@ -5392,6 +5392,16 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
                 it
                   ? "Non usare pulse su più di una card: segnala la novità, e due novità non sono più una novità. E non rendere trasparente lo sfondo della card dentro la pila: la card coperta trasparirebbe da quella sopra, e due testi sovrapposti non si leggono. Non mettere overflow: hidden su un antenato della griglia: sticky smette di funzionare senza dare errori."
                   : "Do not use pulse on more than one card: it flags what is new, and two new things are no longer new. And do not make the card background transparent inside the stack: the covered card would show through the one above, and two overlapping texts cannot be read. Do not put overflow: hidden on any ancestor of the grid: sticky stops working without raising any error."
+              }
+            </p>
+          </div>
+          <div class="ds-spec__row ds-spec__row--wide">
+            <span class="ds-spec__k">{t.specMotion}</span>
+            <p class="ds-spec__v">
+              {
+                it
+                  ? "Alla pressione la card si accende come all'hover, scala a 0,99 e affonda con l'ombra interna: niente lampo azzurro di sistema, tolto in tutto il sito il 2026-12-04 con -webkit-tap-highlight-color. Al clic tre cose volano fino alla testata del case study, con view-transition-name assegnato solo alla card toccata: la sigla (case-sigla), il nome (case-title) e il descrittore (case-tagline). Il ruolo no: è sans sulla card e mono nella testata, e in volo si vedeva doppio. Finché il volo non atterra, il resto del case study è trasparente (html[data-arrivo-caso]) e poi compare in dissolvenza, così i nomi in salita non passano sopra a testo già disegnato. A movimento ridotto non vola niente e la pagina arriva intera."
+                  : "On press the card lights up as on hover, scales to 0.99 and sinks with the inner shadow: no blue system flash, removed site-wide on 2026-12-04 with -webkit-tap-highlight-color. On click three things fly to the case study header, with view-transition-name set only on the card that was tapped: the monogram (case-sigla), the name (case-title) and the descriptor (case-tagline). Not the role: it is sans on the card and mono in the header, and in flight it showed doubled. Until the flight lands the rest of the case study is transparent (html[data-arrivo-caso]), then it fades in, so the rising names never cross text already drawn. Under reduced motion nothing flies and the page arrives whole."
               }
             </p>
           </div>

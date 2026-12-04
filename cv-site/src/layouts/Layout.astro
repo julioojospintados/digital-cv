@@ -285,12 +285,13 @@ const jsonLd = {
     <script is:inline>
       (() => {
         // nome condiviso · dove sta sulla card · dove sta sulla testata.
-        // Quattro morph indipendenti, calcolati insieme dal browser.
+        // Tre morph indipendenti, calcolati insieme dal browser. Il ruolo
+        // non c'è più dal 2026-12-04: cambia font fra card e testata (sans,
+        // mono) e a metà volo si vedeva doppio — global.css, § case-*.
         const COPPIE = [
           ["case-sigla", ".work-index-card__sigla", ".work-hero__sigla"],
           ["case-title", ".work-index-card__name", ".work-hero__title"],
           ["case-tagline", ".work-index-card__tagline", ".work-hero__tagline"],
-          ["case-role", ".work-index-card__role", ".work-hero__role"],
         ];
         const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const nudo = (p) => p.replace(/\/+$/, "") || "/";
@@ -329,8 +330,22 @@ const jsonLd = {
             nominati.push(el);
           }
           if (!nominati.length) return;
+          // Il resto della pagina aspetta che i tre nomi atterrino
+          // (2026-12-04). La radice non si fotografa, quindi sotto al volo
+          // c'è la pagina vera, già disegnata: i nomi partono dal punto
+          // dell'indice dove stava la card — spesso in basso — e salendo
+          // passavano sopra a tag, «Apri l'app» e «Il problema». Testo che
+          // attraversa testo. Ora quel contenuto è trasparente finché il volo
+          // non finisce, poi compare in dissolvenza (work-page.css,
+          // [data-arrivo-caso]). Legato a `finished` e non a un ritardo
+          // fisso: segue da solo la partenza adattiva e il rallentatore.
+          // Senza JS o a movimento ridotto l'attributo non si mette mai.
+          const radice = document.documentElement;
+          radice.dataset.arrivoCaso = "volo";
           vt.finished.finally(() => {
             for (const el of nominati) el.style.viewTransitionName = "";
+            radice.dataset.arrivoCaso = "atterrato";
+            setTimeout(() => delete radice.dataset.arrivoCaso, 400);
           });
         });
       })();
