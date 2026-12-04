@@ -460,6 +460,7 @@ cv-site/                  ← Astro site (the actual CV)
                             was deleted on 2026-08-26 (see § "Il sito storico").
       tools/cv-recruiter.astro ← Private, unlinked, passphrase-gated CV generator (see AGENTS.md § "from a phone")
       tools/applications.astro ← Private, unlinked, passphrase-gated applications ledger view (see AGENTS.md § "Applications tracker")
+      llms.txt.ts         ← /llms.txt, built from cv.ts + cv.en.ts: profile, lenses, case studies, contacts, for on-demand AI fetchers (see robots.txt)
       api/cv-recruiter.ts ← The 3 server routes on the site (prerender = false) — Gemini-powered backend for the page above
       api/cv-recruiter-insight.ts ← Persists a JD-insight entry to private Vercel Blob, called by the "Salva voce in memoria" button
       api/cv-recruiter-applications.ts ← Lists/updates the applications ledger, called by tools/applications.astro and the 2 MCP tools above
@@ -492,6 +493,8 @@ cv-site/                  ← Astro site (the actual CV)
       exp-clusters.ts     ← Shared experience-cluster definitions (IT/EN labels, exp+proj refs)
       work-knolling.ts    ← Which knolling object each case study gets, keyed by slug
       flags.ts            ← Site switches: parts that exist in code but are off today (PRIVACY_BACK_LINK), each with why and when
+      site-seo.ts         ← SITE_URL and the Person @id, shared by Layout, work-seo.ts and /llms.txt
+      work-seo.ts         ← Case study OG image path + CreativeWork/BreadcrumbList JSON-LD, one module for IT and EN
     scripts/              ← Shared client-side logic (vanilla TS + GSAP)
       work-journey.ts     ← /work page animations
       memory-drawer.ts    ← "About me" photo/story drawer (3D page-flip)
@@ -516,6 +519,7 @@ scripts/                  ← Root utility scripts (Node)
   gen-pdf-assets.mjs      ← Regenerates generated/pdf-assets.json (rerun only if fonts/QR change — see AGENTS.md § "from a phone")
   gen-site-qr.mjs         ← Draws the styled site QR for a URL (node scripts/gen-site-qr.mjs <url> <out.png>) — made for the /en QR of English CVs
   gen-og-image.mjs        ← Generate the Open Graph image
+  gen-og-work.mjs         ← One OG image per case study and language (cv-site/public/og/work/<slug>.<it|en>.jpg), shot from the real header — src/data/cv-og.test.ts fails if one is missing
   qa-mobile.js            ← Responsive QA via Playwright (npm run qa:mobile)
   qa-design-system.mjs    ← Deterministic gauntlet for /design-system, IT+EN (npm run qa:ds) — see § Verification loop
   qa-parity.mjs           ← IT ↔ EN structural parity on the real pages (npm run qa:parity)

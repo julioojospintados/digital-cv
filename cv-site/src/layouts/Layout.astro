@@ -1,4 +1,5 @@
 ---
+import { SITE_URL, PERSON_ID } from "../lib/site-seo";
 import "../styles/global.css";
 import cursorCssUrl from "../styles/cursor.css?url";
 import { LOCALES } from "../lib/cv-i18n";
@@ -40,6 +41,13 @@ interface Props {
    * cui la home sta su questo binario — vedi lab-home.css § "L'aggancio".
    */
   nativeSnap?: boolean;
+  /** Anteprima Open Graph della pagina, come percorso del sito
+   * ("/og/work/eventy.it.jpg"). Senza, vale og-cover.jpg, la home. */
+  ogImage?: string;
+  /** Dati strutturati propri della pagina, in aggiunta alla Person che
+   * Layout dichiara sempre (i case study: CreativeWork e BreadcrumbList,
+   * lib/work-seo.ts). */
+  structuredData?: Record<string, unknown>[];
 }
 
 const {
@@ -53,9 +61,11 @@ const {
   consentBannerWaitForWip: _consentBannerWaitForWip = false,
   noindex = false,
   nativeSnap = false,
+  ogImage: ogImagePath,
+  structuredData = [],
 } = Astro.props;
 
-const siteUrl = "https://giulio-occhipinti.com";
+const siteUrl = SITE_URL;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 // Coppia IT/EN della pagina corrente, quando esiste. Le pagine fuori dal
@@ -83,12 +93,15 @@ const alternates = senzaControparte.some((p) => path.startsWith(p))
 // Screenshot reale della home 1200×630, JPEG ~90KB: WhatsApp scarta le
 // immagini og sopra ~300KB. Nome nuovo (og-cover) = cache busting per le
 // anteprime già condivise con il vecchio og-image.png.
-const ogImage = `${siteUrl}/og-cover.jpg`;
+// Un case study porta la sua (scripts/gen-og-work.mjs, dal 2026-12-04):
+// incollato su LinkedIn deve dire di quale lavoro si parla.
+const ogImage = `${siteUrl}${ogImagePath ?? "/og-cover.jpg"}`;
 
 // JSON-LD — Person schema (schema.org) — indicizzato direttamente da Google
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Giulio Occhipinti",
   jobTitle: "Consulente per l'Innovazione Digitale & Partner Tecnico per piccole e grandi realtà",
   url: siteUrl,
@@ -171,6 +184,7 @@ const jsonLd = {
 
     <!-- JSON-LD structured data — Person schema (schema.org) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {structuredData.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
     <!-- PostHog — solo in build di produzione E solo sull'hostname canonico.
          import.meta.env.PROD da solo non basta: i deploy preview di Vercel
