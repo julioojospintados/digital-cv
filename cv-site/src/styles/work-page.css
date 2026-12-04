@@ -1191,6 +1191,14 @@
   rotate: 135deg;
 }
 
+/* In alto a destra: un link che esce dal sito e si apre in un'altra scheda
+   («Apri l'app» nella testata). Distinto dal chevron a destra, che resta
+   sul sito, perché i due comandi hanno la stessa forma (review UX,
+   2026-12-04). */
+.work-chevron--out {
+  rotate: -90deg;
+}
+
 /* CTA ancorata al Design System — solo sul case study digital-cv */
 /* ── Il comando verso il design system ───────────────────────────────────
    Pieno dal 2026-10-13, su richiesta di Giulio: è l'unico invito del case

@@ -271,6 +271,9 @@ export interface ProjectVideo extends ProjectMediaBase {
   kind: "video";
   /** MP4 (H.264), per esempio "/work/eventy-mappa.it.mp4". */
   src: string;
+  /** La schermata ferma, scurita e con il segno del play al centro: senza,
+   *  i bottoni dell'app nel fermo immagine sembravano bottoni veri della
+   *  tappa (review UX, 2026-12-04). */
   poster: string;
   /** Cosa mostra il video, per chi non lo vede: diventa la sua etichetta. */
   alt: string;
@@ -2235,7 +2238,7 @@ export const cvData = {
           step: 2,
           kind: "video",
           src: "/work/eventy-mappa.it.mp4",
-          poster: "/work/eventy-home.it.webp",
+          poster: "/work/eventy-poster.it.webp",
           width: 780,
           height: 1688,
           alt: "Video di Eventy sul telefono, 14 secondi, senza audio. Dalla home con la mappa di Torino si tocca Apri la mappa; sulla mappa si tocca il punto di un locale, e si apre la scheda con i suoi eventi, l'ora e il prezzo.",

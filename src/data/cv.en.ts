@@ -1735,7 +1735,7 @@ export const cvDataEn = {
           step: 2,
           kind: "video",
           src: "/work/eventy-mappa.en.mp4",
-          poster: "/work/eventy-home.en.webp",
+          poster: "/work/eventy-poster.en.webp",
           width: 780,
           height: 1688,
           alt: "Video of Eventy on a phone, 14 seconds, no sound. From the home with the map of Turin you tap Open the map; on the map you tap a venue's dot, and a sheet opens with its events, the time and the price.",

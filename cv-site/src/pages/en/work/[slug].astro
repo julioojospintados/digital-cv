@@ -102,9 +102,15 @@ const sigla = projectInitials(project.name);
       }
       {
         project.live && (
-          <a href={project.live.url} class="work-ds-link">
+          <a
+            href={project.live.url}
+            class="work-ds-link"
+            target="_blank"
+            rel="noopener"
+            aria-label={`${project.live.label}, opens in a new tab`}
+          >
             {project.live.label}
-            <span class="work-chevron" aria-hidden="true" />
+            <span class="work-chevron work-chevron--out" aria-hidden="true" />
           </a>
         )
       }
