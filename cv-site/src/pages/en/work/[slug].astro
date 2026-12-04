@@ -101,6 +101,14 @@ const sigla = projectInitials(project.name);
         )
       }
       {
+        project.live && (
+          <a href={project.live.url} class="work-ds-link">
+            {project.live.label}
+            <span class="work-chevron" aria-hidden="true" />
+          </a>
+        )
+      }
+      {
         slug === "digital-cv" && (
           <a href="/en/design-system" class="work-ds-link">
             Explore the design system

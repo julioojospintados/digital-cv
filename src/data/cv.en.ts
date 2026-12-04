@@ -1717,6 +1717,7 @@ export const cvDataEn = {
         "Claude Code",
       ],
       slug: "eventy",
+      live: { url: "https://eventy-virid.vercel.app/en", label: "Open the app" },
       media: [
         {
           step: 0,
@@ -1732,13 +1733,14 @@ export const cvDataEn = {
         },
         {
           step: 2,
-          kind: "phone",
-          src: "/work/eventy-home.en.webp",
+          kind: "video",
+          src: "/work/eventy-mappa.en.mp4",
+          poster: "/work/eventy-home.en.webp",
           width: 780,
-          height: 1330,
-          alt: "Eventy's home on a phone: the dark map of Turin with dots for tonight's events, the Open the map button, search and the Tonight, Tomorrow and Weekend filters.",
+          height: 1688,
+          alt: "Video of Eventy on a phone, 14 seconds, no sound. From the home with the map of Turin you tap Open the map; on the map you tap a venue's dot, and a sheet opens with its events, the time and the price.",
           caption:
-            "The home on a phone on 4 December 2026. Every lit dot on the map is an event that evening.",
+            "From the home to the map, down to a venue's events, recorded on the site on 4 December 2026. The posters are blurred because they are not mine.",
         },
         {
           step: 3,
@@ -1758,7 +1760,7 @@ export const cvDataEn = {
         "In Turin, what is on tonight is scattered across ticket sites, venue websites, Instagram profiles and WhatsApp groups. The apps that collect it barely cover Piedmont, or show times and prices that are no longer the real ones. I wanted one thing: open a link someone sent in a chat and know in a minute what is on tonight, with a certain time and place.",
       process: [
         "Research — Before sending the link to anyone, I checked whether the catalogue was enough. I asked 14 people where they had gone out on the previous weekends and counted how many of those outings Eventy would have shown. It was between 6 and 24%, below the 50% stop threshold I had set in advance. ARCI clubs, small venues, village fairs and the province were missing. And only 2 people out of 13 found out what to do from a website or an app: the others heard it from friends or WhatsApp groups.",
-        "Sources — I postponed the test and worked on the sources. Every site has its own adapter, the venues come from OpenStreetMap, 515 in Piedmont, and the scraper identifies itself as EventyBot and respects robots.txt. Pages without structured data are read by the AI during a session, only to extract facts: title, date, time and place. It never writes descriptions.",
+        "Sources — I postponed the test and worked on the sources. Every site has its own adapter, the venues come from OpenStreetMap, 515 in Piedmont, and the scraper identifies itself as EventyBot and respects robots.txt. Every step an event goes through, from the source to the published page, passed a legal check with the digital-law agents of my library. Pages without structured data are read by the AI during a session, only to extract facts: title, date, time and place. It never writes descriptions.",
         "Interface — The home page opens on the map of Turin, with a dot lighting up for every event tonight. I chose it among three sketches because people got going as soon as they saw the map, while on the old home page a stranger could not tell what Eventy was. Favourites work without an account and stay on the phone. If the browser cannot handle the map, an SVG drawing takes its place, with Piedmont's real border and a dot for every venue.",
         "Data quality — Errors are hunted by a Gauntlet Loop: the real adapters run against a fake internet, once clean and once poisoned. It found two different nights, at the same venue on the same day, merged into one. Now two events more than 45 minutes apart stay separate. A «14 August» read in October became August of the following year, so a date without a year is only valid within 150 days.",
         "Validation — The test with the first testers has its thresholds written before it starts. Each person gets a personal link, and a return is counted only after an explicit yes, with no IP address. If more than 30% come back in a later week, the link goes to friends of friends. Below 10% after three weekends, I stop writing new code and rethink the plan.",
@@ -2158,7 +2160,7 @@ export const cvDataEn = {
     {
       name: "agents-environment — A library of skills and agents for Claude Code",
       description:
-        "Before starting a project I check this library and have Claude check it too, so the working environment is ready from day one. I built it to keep and catalogue the skills and agents I use: today there are 160 skills and 30 agents. Some I wrote myself, the others I took from public projects after a security and licence review. I wrote the whole legal and tax section: five law skills and three tax skills, the legal and tax advisers, an agent that attacks every answer and one that opens the official source of every rule cited. Also mine are ppoc-score, the score I use to decide whether an idea deserves code, gauntlet-loop, ux-reviewer and devils-advocate.",
+        "Before starting a project I check this library and have Claude check it too, so the working environment is ready from day one. I built it to keep and catalogue the skills and agents I use: today there are 160 skills and 30 agents. Some I wrote myself, the others I took from public projects after a security and licence review. I wrote the whole legal and tax section: five law skills and three tax skills, the legal and tax advisers, an agent that attacks every answer and one that opens the official source of every rule cited. I went over the law skills and agents with a lawyer friend, to check they were correct. Also mine are ppoc-score, the score I use to decide whether an idea deserves code, gauntlet-loop, ux-reviewer and devils-advocate.",
       date: "2026-10",
       tags: ["Claude Code", "AI agents", "Prompt engineering", "Security", "Digital law", "Tax"],
     },

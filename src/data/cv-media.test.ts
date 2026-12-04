@@ -41,7 +41,9 @@ describe("figure dei case study", () => {
               }
             : m.kind === "flow"
               ? { step: m.step, kind: m.kind, nodi: m.nodes.length }
-              : { step: m.step, kind: m.kind },
+              : m.kind === "video"
+                ? { step: m.step, kind: m.kind, w: m.width, h: m.height }
+                : { step: m.step, kind: m.kind },
         ),
       }));
     expect(forma(cvDataEn)).toEqual(forma(cvData));
@@ -63,6 +65,24 @@ describe("figure dei case study", () => {
             expect(m.phoneWidth && m.phoneHeight, `${p.slug}: misure del ritaglio`).toBeTruthy();
           }
           expect(m.alt.length, `${p.slug}: alt vuoto`).toBeGreaterThan(20);
+        }
+      }
+    }
+  });
+
+  it("ogni video e la sua schermata ferma esistono, nella loro lingua", () => {
+    for (const [data, lingua] of [
+      [cvData, "it"],
+      [cvDataEn, "en"],
+    ] as const) {
+      for (const p of casi(data)) {
+        for (const m of p.media ?? []) {
+          if (m.kind !== "video") continue;
+          expect(m.src).toMatch(new RegExp(`\\.${lingua}\\.mp4$`));
+          expect(m.poster).toMatch(new RegExp(`\\.${lingua}\\.webp$`));
+          expect(existsSync(PUBLIC + m.src), `${p.slug}: manca ${m.src}`).toBe(true);
+          expect(existsSync(PUBLIC + m.poster), `${p.slug}: manca ${m.poster}`).toBe(true);
+          expect(m.alt.length, `${p.slug}: descrizione vuota`).toBeGreaterThan(20);
         }
       }
     }

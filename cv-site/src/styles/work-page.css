@@ -1592,7 +1592,8 @@
 /* La cornice è più chiara del bordo delle card: una schermata del sito ha
    lo stesso fondo ottanio della pagina, e con il bordo solito i suoi
    comandi sembravano comandi veri della tappa. */
-.work-figure__img {
+.work-figure__img,
+.work-figure__video {
   display: block;
   width: 100%;
   height: auto;
@@ -1603,7 +1604,8 @@
 
 /* Il telefono resta alto e stretto: a tutta larghezza, su desktop, una
    schermata da 390px diventerebbe un muro da scorrere. */
-.work-figure--phone .work-figure__img {
+.work-figure--phone .work-figure__img,
+.work-figure--phone .work-figure__video {
   max-width: 15rem;
   border-radius: var(--radius-16);
 }

@@ -228,6 +228,9 @@ export interface Project {
    *  (`step` è l'indice in `process`). Stessi step e stessi tipi in cv.en.ts:
    *  cambia solo la lingua, e il file dell'immagine (`.it.webp` / `.en.webp`). */
   media?: ProjectMedia[];
+  /** Il prodotto vivo, linkato nella testata del case study. Solo se il link
+   *  funziona davvero: un sito che risponde 500 non si linka. */
+  live?: { url: string; label: string };
 }
 
 /** Una figura dentro una tappa del case study. Tre forme:
@@ -238,7 +241,7 @@ export interface Project {
  *  I numeri dei grafici seguono la regola di sempre: solo quelli misurati, o
  *  soglie decise prima. Testo in HTML, non in un SVG: a 390px un SVG scalato
  *  portava le scritte sotto gli 11px. */
-export type ProjectMedia = ProjectShot | ProjectBars | ProjectFlow;
+export type ProjectMedia = ProjectShot | ProjectVideo | ProjectBars | ProjectFlow;
 
 interface ProjectMediaBase {
   /** Indice dello step in `process`. */
@@ -260,6 +263,19 @@ export interface ProjectShot extends ProjectMediaBase {
   phoneSrc?: string;
   phoneWidth?: number;
   phoneHeight?: number;
+}
+
+/** Un video breve registrato sul prodotto vero, senza audio. Parte solo se
+ *  lo si avvia: fino ad allora si vede `poster`, la schermata ferma. */
+export interface ProjectVideo extends ProjectMediaBase {
+  kind: "video";
+  /** MP4 (H.264), per esempio "/work/eventy-mappa.it.mp4". */
+  src: string;
+  poster: string;
+  /** Cosa mostra il video, per chi non lo vede: diventa la sua etichetta. */
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export interface ProjectBars extends ProjectMediaBase {
@@ -2201,6 +2217,7 @@ export const cvData = {
         "Claude Code",
       ],
       slug: "eventy",
+      live: { url: "https://eventy-virid.vercel.app", label: "Apri l'app" },
       media: [
         {
           step: 0,
@@ -2216,13 +2233,14 @@ export const cvData = {
         },
         {
           step: 2,
-          kind: "phone",
-          src: "/work/eventy-home.it.webp",
+          kind: "video",
+          src: "/work/eventy-mappa.it.mp4",
+          poster: "/work/eventy-home.it.webp",
           width: 780,
-          height: 1290,
-          alt: "La home di Eventy sul telefono: la mappa scura di Torino con i punti degli eventi di stasera, il bottone Apri la mappa, la ricerca e i filtri Stasera, Domani e Weekend.",
+          height: 1688,
+          alt: "Video di Eventy sul telefono, 14 secondi, senza audio. Dalla home con la mappa di Torino si tocca Apri la mappa; sulla mappa si tocca il punto di un locale, e si apre la scheda con i suoi eventi, l'ora e il prezzo.",
           caption:
-            "La home sul telefono il 4 dicembre 2026. Ogni punto acceso sulla mappa è un evento di quella sera.",
+            "Dalla home alla mappa, fino agli eventi di un locale, registrato sul sito il 4 dicembre 2026. Le locandine sono sfocate perché non sono mie.",
         },
         {
           step: 3,
@@ -2242,7 +2260,7 @@ export const cvData = {
         "A Torino quello che succede stasera è sparso fra biglietterie, siti dei locali, profili Instagram e gruppi WhatsApp. Le app che lo raccolgono coprono poco il Piemonte, oppure mostrano orari e prezzi che non sono più quelli veri. Io volevo una cosa sola: aprire un link arrivato in chat e capire in un minuto cosa c'è stasera, con ora e luogo certi.",
       process: [
         "Ricerca — Prima di mandare il link a qualcuno ho controllato se il catalogo bastava. Ho chiesto a 14 persone dove erano uscite nei weekend precedenti e ho contato quante di quelle uscite Eventy avrebbe mostrato. Era fra il 6 e il 24%, sotto la soglia di stop del 50% che avevo fissato prima. Mancavano i circoli ARCI, i piccoli locali, le sagre e la provincia. E solo 2 persone su 13 scoprivano cosa fare da un sito o da un'app: le altre lo sapevano dagli amici o dai gruppi WhatsApp.",
-        "Fonti — Ho rimandato il test e ho lavorato sulle fonti. Ogni sito ha il suo adattatore, i luoghi vengono da OpenStreetMap, 515 in Piemonte, e lo scraper si presenta come EventyBot e rispetta il robots.txt. Le pagine senza dati strutturati le legge l'AI in sessione, solo per estrarre fatti: titolo, data, ora e luogo. Le descrizioni non le scrive mai.",
+        "Fonti — Ho rimandato il test e ho lavorato sulle fonti. Ogni sito ha il suo adattatore, i luoghi vengono da OpenStreetMap, 515 in Piemonte, e lo scraper si presenta come EventyBot e rispetta il robots.txt. Ogni passaggio di un evento, dalla fonte alla pagina pubblicata, è passato da un controllo legale con gli agenti di diritto digitale della mia libreria. Le pagine senza dati strutturati le legge l'AI in sessione, solo per estrarre fatti: titolo, data, ora e luogo. Le descrizioni non le scrive mai.",
         "Interfaccia — La home si apre sulla mappa di Torino, con un punto che si accende per ogni evento di stasera. L'ho scelta fra tre schizzi perché le persone si attivavano appena vedevano la mappa, mentre dalla vecchia home uno sconosciuto non capiva cos'era Eventy. I preferiti funzionano senza account e restano sul telefono. Se il browser non regge la mappa, al suo posto c'è un disegno in SVG con il confine vero del Piemonte e un punto per ogni locale.",
         "Qualità dei dati — Gli errori li cerca un Gauntlet Loop: gli adattatori veri girano contro un internet finto, una volta pulito e una volta avvelenato. Ha trovato due serate diverse, nello stesso locale e nello stesso giorno, fuse in una sola. Adesso due eventi con più di 45 minuti di differenza restano separati. Un «14 agosto» letto a ottobre diventava agosto dell'anno dopo, quindi una data senza anno vale solo entro 150 giorni.",
         "Validazione — Il test con i primi tester ha le soglie scritte prima di partire. Ognuno riceve un link personale, e il ritorno si conta solo dopo un sì esplicito, senza indirizzo IP. Se più del 30% torna in un'altra settimana, il link passa agli amici degli amici. Sotto il 10% dopo tre weekend, smetto di scrivere codice nuovo e rivedo il piano.",
@@ -2642,7 +2660,7 @@ export const cvData = {
     {
       name: "agents-environment — Libreria di skill e agenti per Claude Code",
       description:
-        "Prima di partire con un progetto consulto questa libreria e la faccio consultare a Claude, così l'ambiente di lavoro è pronto dal primo giorno. L'ho creata per conservare e catalogare le skill e gli agenti che uso: oggi sono 160 skill e 30 agenti. Alcuni li ho scritti io, gli altri li ho presi da progetti pubblici dopo un controllo di sicurezza e di licenza. Ho scritto io tutta la parte legale e fiscale: cinque skill di diritto e tre di fisco, i consulenti legale e fiscale, un agente che attacca ogni risposta e uno che apre la fonte ufficiale di ogni norma citata. Sono miei anche ppoc-score, il punteggio con cui decido se un'idea merita codice, gauntlet-loop, ux-reviewer e devils-advocate.",
+        "Prima di partire con un progetto consulto questa libreria e la faccio consultare a Claude, così l'ambiente di lavoro è pronto dal primo giorno. L'ho creata per conservare e catalogare le skill e gli agenti che uso: oggi sono 160 skill e 30 agenti. Alcuni li ho scritti io, gli altri li ho presi da progetti pubblici dopo un controllo di sicurezza e di licenza. Ho scritto io tutta la parte legale e fiscale: cinque skill di diritto e tre di fisco, i consulenti legale e fiscale, un agente che attacca ogni risposta e uno che apre la fonte ufficiale di ogni norma citata. Le skill e gli agenti di diritto li ho rivisti con un amico avvocato, per controllare che fossero corretti. Sono miei anche ppoc-score, il punteggio con cui decido se un'idea merita codice, gauntlet-loop, ux-reviewer e devils-advocate.",
       date: "2026-10",
       tags: [
         "Claude Code",

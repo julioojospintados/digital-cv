@@ -1,8 +1,8 @@
 ---
 /**
  * WorkFigure — una figura dentro una tappa del case study: una schermata vera
- * (`phone`, `screen`), un grafico a barre (`bars`) o una catena di passaggi
- * (`flow`). I dati stanno in cv.ts / cv.en.ts, campo `media` del progetto.
+ * (`phone`, `screen`), un video breve (`video`), un grafico a barre (`bars`)
+ * o una catena di passaggi (`flow`). I dati stanno in cv.ts / cv.en.ts, campo `media` del progetto.
  *
  * Perché i grafici sono HTML e non SVG: la tappa, su un telefono da 390px, è
  * larga circa 234px di contenuto. Un SVG disegnato a 320 e scalato lì dentro
@@ -43,6 +43,30 @@ const pct = (n: number, max: number) => `${Math.max(0, Math.min(100, (n / max) *
           decoding="async"
         />
       </picture>
+      <figcaption class="work-figure__caption">{media.caption}</figcaption>
+    </figure>
+  )
+}
+
+{
+  media.kind === "video" && (
+    <figure class="work-figure work-figure--phone">
+      {/* Niente autoplay: parte solo se lo si avvia, quindi chi chiede meno
+          movimento non lo vede muoversi da solo, e su una connessione lenta
+          non si scarica niente finché non serve (preload="none"). */}
+      <video
+        class="work-figure__video"
+        controls
+        muted
+        playsinline
+        preload="none"
+        poster={media.poster}
+        width={media.width}
+        height={media.height}
+        aria-label={media.alt}
+      >
+        <source src={media.src} type="video/mp4" />
+      </video>
       <figcaption class="work-figure__caption">{media.caption}</figcaption>
     </figure>
   )

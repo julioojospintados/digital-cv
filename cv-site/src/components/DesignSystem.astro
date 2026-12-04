@@ -66,7 +66,7 @@ const it = lang === "it";
 const figureDemo = (it ? cvData : cvDataEn).projects.flatMap((p) => p.media ?? []);
 const figBars = figureDemo.find((m) => m.kind === "bars" && m.threshold);
 const figFlow = figureDemo.find((m) => m.kind === "flow");
-const figPhone = figureDemo.find((m) => m.kind === "phone");
+const figVideo = figureDemo.find((m) => m.kind === "video");
 // L'oggetto della testata di /work: importato, non ricopiato — se la pagina
 // vera cambia bussola, cambia anche la demo.
 const heroObj = workKnollSize(WORK_INDEX_ICON);
@@ -6022,8 +6022,8 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
         <p class="ds-sub__note">
           {
             it
-              ? "La prova accanto alla frase: una schermata o un grafico sta dentro la tappa del case study che racconta, dopo il testo. Un componente solo, WorkFigure.astro, con tre forme decise dai dati (campo media del progetto in cv.ts): schermata di telefono o di desktop, barre su una scala con una soglia facoltativa, catena di passaggi. Le demo qui sotto sono i dati veri dei case study."
-              : "The evidence next to the sentence: a screenshot or a chart sits inside the case-study stop it is about, after the text. A single component, WorkFigure.astro, with three shapes chosen by the data (the project's media field in cv.ts): a phone or desktop screenshot, bars on a scale with an optional threshold, a chain of steps. The demos below are the case studies' real data."
+              ? "La prova accanto alla frase: una schermata o un grafico sta dentro la tappa del case study che racconta, dopo il testo. Un componente solo, WorkFigure.astro, con tre forme decise dai dati (campo media del progetto in cv.ts): schermata di telefono o di desktop, video breve registrato sul prodotto, barre su una scala con una soglia facoltativa, catena di passaggi. Le demo qui sotto sono i dati veri dei case study."
+              : "The evidence next to the sentence: a screenshot or a chart sits inside the case-study stop it is about, after the text. A single component, WorkFigure.astro, with three shapes chosen by the data (the project's media field in cv.ts): a phone or desktop screenshot, a short video recorded on the product, bars on a scale with an optional threshold, a chain of steps. The demos below are the case studies' real data."
           }
         </p>
         <div class="ds-stage">
@@ -6036,7 +6036,7 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
               )
             }
             {figFlow && <WorkFigure media={figFlow} />}
-            {figPhone && <WorkFigure media={figPhone} />}
+            {figVideo && <WorkFigure media={figVideo} />}
           </div>
         </div>
         <div class="ds-spec">
@@ -6045,10 +6045,10 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
             <p class="ds-spec__v">
               <code
                 >work-figure · work-figure--phone · work-figure--screen · work-figure--chart ·
-                work-figure__img · work-figure__caption · work-chart__title · work-chart__rows ·
-                work-chart__row · work-chart__label · work-chart__value · work-chart__track ·
-                work-chart__fill (--from, --to) · work-chart__threshold (--at) · work-chart__legend
-                · work-chart__legend-mark · work-flow · work-flow__node</code
+                work-figure__img · work-figure__video · work-figure__caption · work-chart__title ·
+                work-chart__rows · work-chart__row · work-chart__label · work-chart__value ·
+                work-chart__track · work-chart__fill (--from, --to) · work-chart__threshold (--at) ·
+                work-chart__legend · work-chart__legend-mark · work-flow · work-flow__node</code
               >
             </p>
           </div>
@@ -6077,8 +6077,8 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
             <p class="ds-spec__v">
               {
                 it
-                  ? "È un figure con figcaption. Nelle barre etichetta e numero sono testo vero, e la traccia è aria-hidden: il numero è già scritto accanto. La soglia ha una legenda in chiaro, non solo il tratteggio. La catena è un ol, quindi l'ordine arriva anche a chi non vede il filetto e i numeri. Le schermate hanno un alt che descrive cosa si vede, width e height nel markup (spazio riservato, nessun salto mentre la strada misura le tappe) e loading lazy."
-                  : "It is a figure with a figcaption. In the bars, label and number are real text, and the track is aria-hidden: the number is already written next to it. The threshold has a plain-text legend, not just the dashes. The chain is an ol, so the order reaches whoever cannot see the rule and the numbers. Screenshots have an alt describing what is shown, width and height in the markup (space reserved, no jump while the road measures the stops) and lazy loading."
+                  ? "È un figure con figcaption. Nelle barre etichetta e numero sono testo vero, e la traccia è aria-hidden: il numero è già scritto accanto. La soglia ha una legenda in chiaro, non solo il tratteggio. La catena è un ol, quindi l'ordine arriva anche a chi non vede il filetto e i numeri. Il video non parte da solo, non ha audio, ha i comandi del browser e un aria-label che racconta cosa mostra; fino all'avvio si vede la schermata ferma (poster) e non si scarica niente (preload none). Le schermate hanno un alt che descrive cosa si vede, width e height nel markup (spazio riservato, nessun salto mentre la strada misura le tappe) e loading lazy."
+                  : "It is a figure with a figcaption. In the bars, label and number are real text, and the track is aria-hidden: the number is already written next to it. The threshold has a plain-text legend, not just the dashes. The chain is an ol, so the order reaches whoever cannot see the rule and the numbers. The video does not start on its own, has no sound, has the browser's controls and an aria-label telling what it shows; until it starts you see the still screenshot (poster) and nothing is downloaded (preload none). Screenshots have an alt describing what is shown, width and height in the markup (space reserved, no jump while the road measures the stops) and lazy loading."
               }
             </p>
           </div>
