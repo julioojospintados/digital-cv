@@ -8,6 +8,13 @@ on:
     branches: [main, develop]
   pull_request:
 
+# Il token di GitHub che i job ricevono può solo leggere il repository
+# (2026-12-04, revisione gha-security-review). Senza questo blocco valeva il
+# permesso predefinito del repository, che può essere anche in scrittura, e
+# nessun passo qui ne ha bisogno: lint, test e build leggono e basta.
+permissions:
+  contents: read
+
 # Cancel superseded runs on the same ref.
 concurrency:
   group: ci-${{ github.ref }}
@@ -18,13 +25,18 @@ concurrency:
 env:
   NODE_VERSION: "22"
 
+# Le action sono fissate al commit e non al tag (2026-12-04): un tag come
+# @v4 può essere spostato da chi controlla il repository dell'action, e il
+# passo successivo eseguirebbe codice diverso senza che qui cambi niente. Il
+# commento accanto dice a quale versione corrisponde; per aggiornare si
+# sostituisce l'hash con quello del tag nuovo (git ls-remote).
 jobs:
   quality:
     name: Lint & format (repo intero)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -43,8 +55,8 @@ jobs:
     name: MCP server & HTTP API (type-check + tests)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -65,8 +77,8 @@ jobs:
       run:
         working-directory: cv-site
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
