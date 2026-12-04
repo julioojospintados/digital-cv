@@ -135,7 +135,7 @@ Modelli già presenti nei dati e più credibili di qualunque percentuale:
 - **I campioni della voce** stanno in `voice-samples.md`, accanto a questo file:
   la bio «Chi sono» e le tre schede della home, scritti da Giulio. Si leggono prima di scrivere con la sua voce: mostrano il tono, queste
   regole ne fissano la disciplina.
-- **La skill `humanizer`** (`.claude/skills/humanizer/`) è lo strumento per il
+- **La skill `humanizer`** (plugin `sviluppo-web`, regole del progetto in `.claude/strumenti-plugin.md`) è lo strumento per il
   «Passo 3» del protocollo di umanizzazione: trova i tic da modello (contrasti
   «non X ma Y» ripetuti, chiuse a effetto, triadi, trattini, parole gonfie).
 - **Ordine di precedenza**, quando dicono cose diverse:

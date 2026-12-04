@@ -1,5 +1,16 @@
 {
   "permissions": {
     "ask": ["mcp__github", "mcp__vercel", "mcp__posthog", "mcp__gsc"]
+  },
+  "extraKnownMarketplaces": {
+    "agents-environment": {
+      "source": {
+        "source": "github",
+        "repo": "julioojospintados/agents-environment"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "sviluppo-web@agents-environment": true
   }
 }

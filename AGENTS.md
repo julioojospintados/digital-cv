@@ -541,6 +541,8 @@ scripts/                  ← Root utility scripts (Node)
   agents/
     cv-recruiter.md       ← Subagent: audits + tailors a CV against a real job description (match %, gaps, salary estimate), generates a targeted CV variant (see scripts/generate-targeted-cv.ts)
     ux-reviewer.md        ← Subagent: read-only UX/UI review of the built site at real visitor screen sizes (PostHog), IT and EN — triaged report with measured evidence
+  strumenti-plugin.md     ← Project rules for the 23 skills and 11 agents of the private `sviluppo-web` plugin (agents-environment), enabled in settings.json. Their texts are NOT in this public repo — read the tool's entry here before using it
+  settings.json           ← Asks before github/vercel/posthog/gsc; enables the `sviluppo-web` plugin
   skills/                 ← Claude Code skills — mirrors .github/skills, loaded on demand
     knolling-cv/SKILL.md         ← Global project context — load FIRST for any request
     design-system/SKILL.md       ← UI, animations (Emil Kowalski rules), knolling, GSAP, CSS custom properties
@@ -551,10 +553,6 @@ scripts/                  ← Root utility scripts (Node)
     partnership-strategy/SKILL.md ← Fractional partner, SMB consulting positioning
     caveman/SKILL.md             ← Utility skill — ultra-compressed response mode (/caveman)
     identity/voice-samples.md    ← Giulio's own texts (bio and the three home cards), verbatim: the tone reference for any writing
-    humanizer/                   ← Imported (agents-environment): removes AI writing tics, under identity/writing-style.md
-    impeccable/                  ← Imported: UI critique/audit — evaluation only, never writes its own DESIGN.md or hooks
-    ponytail/ · ponytail-review/ · ponytail-audit/ ← Imported: minimal change, diff review, repo audit (report only)
-    diagram-design/              ← Imported: SVG diagrams, style guide already set to the site tokens
 
 .husky/
   pre-push                ← Runs `npm run lint && npm run format:check` before every push — see § Git hooks below

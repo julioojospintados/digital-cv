@@ -29,23 +29,39 @@ Agenti (`.claude/agents/`):
   bottoni delle schede dell'ingresso erano sotto il bordo sul portatile più
   comune, e nessun controllo misurava a quelle finestre.
 
+Strumenti del plugin privato `sviluppo-web` (dal 2026-12-04):
+
+- 23 skill e 11 agenti della libreria `julioojospintados/agents-environment`,
+  attivati in `.claude/settings.json`. **Non stanno in questo repository**,
+  che è pubblico: i testi restano nella libreria privata. In sessione hanno il
+  prefisso `sviluppo-web:` (per esempio `sviluppo-web:humanizer`,
+  `sviluppo-web:security-auditor`).
+- **Prima di usarne uno leggi la sua voce in `.claude/strumenti-plugin.md`**:
+  sono le regole del progetto per quello strumento e vengono prima del suo
+  testo. Lì c'è anche il profilo colori del sito per `diagram-design`.
+- Gruppi: codice e verifica (`systematic-debugging`,
+  `verification-before-completion`, `playwright-cli`, `ponytail`,
+  `ponytail-review`, `ponytail-audit`, agenti `silent-failure-hunter`,
+  `pr-test-analyzer`, `type-design-analyzer`); sicurezza e privacy
+  (`supply-chain-risk-auditor`, `gha-security-review`, `controllo-gdpr`,
+  agente `security-auditor`, da usare **prima** di importare qualcosa di
+  terzi); skill e agenti nuovi (`skill-development`, `agent-development`,
+  agente `skill-reviewer`); SEO (`seo-hreflang`, `seo-schema`,
+  `meta-tags-optimizer`, `image-seo`, `llms-txt`, agente `seo-aso`);
+  interfaccia e movimento (`impeccable` solo per valutare, `diagram-design`,
+  `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-performance`,
+  agente `ux-accessibility`); scrittura (`humanizer`, sotto
+  `identity/writing-style.md`); posizionamento e vendita (agenti
+  `brainstorming`, `devils-advocate`, `growth-marketing`, `sales-lead`).
+- Uno strumento nuovo della libreria non si copia qui: si aggiunge al plugin
+  in agents-environment e le sue regole si scrivono in
+  `.claude/strumenti-plugin.md`.
+- Se il plugin non si carica (computer che non può clonare la libreria), gli
+  strumenti non ci sono: dillo invece di inventarne il contenuto.
+
 Skill di utilità (non di dominio):
 
 - `.claude/skills/verification-loop/SKILL.md` — il gauntlet loop del progetto. **Solo su richiesta esplicita**: caricala quando l'utente la nomina ("gauntlet", "fai il loop", "verifica a fondo", `/verification-loop`), mai di tua iniziativa e mai perché ha detto "verifica" o "controlla". Costa molti token e serve per interventi ampi.
-- `.claude/skills/humanizer/SKILL.md` — toglie i tic da AI da un testo.
-  Lavora sotto `identity/writing-style.md` e i campioni di
-  `identity/voice-samples.md`, che hanno la precedenza.
-- `.claude/skills/impeccable/SKILL.md` — critica e audit di interfaccia
-  (`critique`, `audit`, `polish`…). Solo per valutare: non scrive un suo
-  `DESIGN.md` né hook, il sistema vero resta quello del progetto.
-- `.claude/skills/ponytail/`, `ponytail-review/`, `ponytail-audit/` — codice:
-  la modifica minima, la review di un diff, l'audit del repo (solo report).
-- `.claude/skills/diagram-design/SKILL.md` — diagrammi in SVG, già con i token
-  del sito. Per un diagramma che va sul sito: due lingue, contrasto sul fondo
-  vero, pannello in vetrina.
-- Le sei skill qui sopra vengono da `julioojospintados/agents-environment`
-  (2026-10-23), ognuna con la sua licenza in `LICENSE.upstream`; in testa a
-  ognuna c'è una sezione «Nel Digital CV» con le regole del progetto.
 - `.claude/skills/caveman/SKILL.md` — modalità di risposta ultra-compressa. Invocabile con `/caveman` (livelli: lite/full/ultra/wenyan-*) quando l'utente chiede di ridurre i token o "parlare da caveman". Torna a prosa normale con "stop caveman".
 
 ## MCP
