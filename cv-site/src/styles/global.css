@@ -961,6 +961,81 @@ body {
   animation-timing-function: var(--ease-flight);
 }
 
+/* Nome e descrittore: la dissolvenza fra le due fotografie sta in un
+   terzo del volo, non in tutto (2026-12-04). Il morph scala un'immagine,
+   non ricompone il testo: sulla card e nella testata le righe hanno
+   interlinea e spaziatura diverse, e su telefono il descrittore può andare
+   a capo sulla card e stare in una riga sola nella testata («Gli eventi
+   del Piemonte su una mappa», 2 righe → 1 a 390px). Con la dissolvenza di
+   serie, lunga quanto il volo, le due copie restavano sovrapposte per
+   tutto il viaggio e a metà si leggeva «mappa» due volte. Compressa fra
+   il 10% e il 45% (il nome; il descrittore ha la sua, qui sotto) si incrociano mentre si muovono veloci, e il resto del
+   volo è una copia sola. Lineare e non --ease-flight: è un'opacità, e la
+   curva la spingerebbe quasi tutta nei primi fotogrammi. Va insieme a
+   `inline-size: fit-content` sui quattro elementi in work-page.css, che
+   fa coincidere le due fotografie quando la riga è una. */
+::view-transition-old(case-title) {
+  animation-name: case-testo-esce;
+  animation-timing-function: linear;
+}
+::view-transition-new(case-title) {
+  animation-name: case-testo-entra;
+  animation-timing-function: linear;
+}
+/* Il descrittore si passa il testimone quasi senza incrocio: è lui che su
+   telefono cambia a capo, e lì due copie anche solo per un terzo del volo
+   si leggevano (390×844, Eventy e Music Agency). Un istante in cui la riga
+   è appena velata costa meno di una riga doppia; il nome sopra resta pieno
+   e tiene l'occhio. */
+::view-transition-old(case-tagline) {
+  animation-name: case-descrittore-esce;
+  animation-timing-function: linear;
+}
+::view-transition-new(case-tagline) {
+  animation-name: case-descrittore-entra;
+  animation-timing-function: linear;
+}
+@keyframes case-testo-esce {
+  0%,
+  10% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes case-descrittore-esce {
+  0%,
+  5% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes case-descrittore-entra {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes case-testo-entra {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  45%,
+  100% {
+    opacity: 1;
+  }
+}
+
 /* ── Il cursore del cambio lingua attraversa le due pagine ────────────────
    Nome assegnato al clic e al risveglio da Layout.astro, § "Il cambio lingua
    attraversa invece di tagliare" — mai nel CSS, per la stessa ragione scritta
