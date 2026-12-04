@@ -1570,6 +1570,168 @@
   margin: 0;
 }
 
+/* ── Figure dentro le tappe (WorkFigure.astro) ──
+   Una schermata o un grafico sta nella tappa che racconta, dopo il testo:
+   chi legge trova la prova accanto alla frase, non in una galleria in fondo.
+   Le immagini hanno width e height nel markup, quindi lo spazio è riservato
+   prima che arrivino: la strada misura le tappe (work-journey.ts) e una
+   tappa che cresce dopo il calcolo sposterebbe i pallini. */
+.work-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8);
+  margin: var(--size-12) 0 0;
+}
+
+.work-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--radius-4);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Il telefono resta alto e stretto: a tutta larghezza, su desktop, una
+   schermata da 390px diventerebbe un muro da scorrere. */
+.work-figure--phone .work-figure__img {
+  max-width: 15rem;
+  border-radius: var(--radius-16);
+}
+
+.work-figure__caption {
+  font-size: var(--fs-12);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+/* Il grafico: un riquadro con il titolo, le righe e la didascalia. */
+.work-figure--chart {
+  padding: var(--size-16);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--radius-4);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.work-chart__title {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.work-chart__rows {
+  list-style: none;
+  margin: var(--size-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12);
+}
+
+/* Etichetta e numero sulla stessa riga, la barra sotto a tutta larghezza:
+   a 234px di contenuto un'etichetta a fianco della barra la schiacciava. */
+.work-chart__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: var(--size-12);
+  row-gap: var(--size-6);
+}
+
+.work-chart__label {
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.work-chart__value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.work-chart__track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: var(--size-8);
+  border-radius: 999rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --from e --to arrivano dal markup in percentuale: un intervallo
+   (6–24%) è una barra che non parte da zero. L'arancio sta solo sulle
+   barre: come testo piccolo sull'ottanio non arriva a 4.5:1. */
+.work-chart__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--from, 0%);
+  width: calc(var(--to, 0%) - var(--from, 0%));
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+/* La soglia decisa prima: una linea tratteggiata che attraversa la traccia,
+   spiegata dalla legenda sotto. */
+.work-chart__threshold {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  left: var(--at, 50%);
+  border-left: var(--line-2) dashed var(--color-text-primary);
+}
+
+.work-chart__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  margin: 0;
+  font-size: var(--fs-12);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.work-chart__legend-mark {
+  flex: none;
+  height: var(--size-16);
+  border-left: var(--line-2) dashed var(--color-text-primary);
+}
+
+/* La catena di passaggi: un elenco ordinato, ogni passaggio un riquadro,
+   unito al precedente da un tratto. Il tratto è decorazione: l'ordine lo
+   dice già l'<ol>. */
+.work-flow {
+  list-style: none;
+  margin: var(--size-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-20);
+}
+
+.work-flow__node {
+  position: relative;
+  padding: var(--size-8) var(--size-12);
+  border: var(--line-1) solid var(--color-border);
+  border-radius: var(--radius-4);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.work-flow__node + .work-flow__node::before {
+  content: "";
+  position: absolute;
+  left: var(--size-20);
+  top: -1.25rem;
+  height: var(--size-20);
+  border-left: var(--line-2) solid var(--color-accent);
+}
+
 /* Arrivo: i risultati misurabili — dati in mono, il traguardo della strada */
 .journey__outcomes {
   list-style: none;

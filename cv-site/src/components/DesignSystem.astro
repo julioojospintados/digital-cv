@@ -41,6 +41,9 @@
 import WorkIndexCard from "./cards/WorkIndexCard.astro";
 import LangSwitch from "./LangSwitch.astro";
 import WorkNav from "./WorkNav.astro";
+import WorkFigure from "./WorkFigure.astro";
+import { cvData } from "@cv-data";
+import { cvDataEn } from "@cv-data-en";
 import EmailCard from "./EmailCard.astro";
 import { LOCALES, lensPath } from "../lib/cv-i18n";
 import { ABOUT_TEXT } from "../lib/lab-copy";
@@ -58,6 +61,12 @@ interface Props {
 }
 const { lang = "it" } = Astro.props;
 const it = lang === "it";
+// Le figure dei case study, prese dai dati veri: la demo di WorkFigure mostra
+// un grafico con soglia, una catena e una schermata, nella lingua della pagina.
+const figureDemo = (it ? cvData : cvDataEn).projects.flatMap((p) => p.media ?? []);
+const figBars = figureDemo.find((m) => m.kind === "bars" && m.threshold);
+const figFlow = figureDemo.find((m) => m.kind === "flow");
+const figPhone = figureDemo.find((m) => m.kind === "phone");
 // L'oggetto della testata di /work: importato, non ricopiato — se la pagina
 // vera cambia bussola, cambia anche la demo.
 const heroObj = workKnollSize(WORK_INDEX_ICON);
@@ -671,6 +680,7 @@ const NAV = [
       { id: "work-decisione", label: it ? "Decisione di progetto" : "Project decision" },
       { id: "work-automazioni", label: it ? "Tabella delle automazioni" : "Automations table" },
       { id: "work-viaggio", label: it ? "Il viaggio" : "The journey" },
+      { id: "work-figura", label: it ? "Schermate e grafici" : "Screenshots and charts" },
     ],
   },
   {
@@ -797,6 +807,7 @@ const CATEGORIES = [
       "work-decisione",
       "work-automazioni",
       "work-learnings",
+      "work-figura",
     ],
   },
   {
@@ -5986,6 +5997,88 @@ const NAV_LABEL = new Map(NAV.flatMap((g) => g.items.map((x) => [x.id, x.label] 
                 it
                   ? "La sezione porta un aria-label che dice dove porta il percorso, perché il titolo vero è dentro la prima tappa. HUD, bussola e strada sono aria-hidden: sono la resa grafica di un avanzamento già scritto negli occhielli. La bussola cammina nella corsia, fuori dal testo, e comunque sta sotto le tappe (z-index 1 contro 2). Senza pin, focus da tastiera e ricerca nella pagina tornano a portare la tappa in vista da soli: con la strada orizzontale serviva uno script apposta."
                   : "The section carries an aria-label saying where the journey leads, because the real heading lives inside the first stop. HUD, compass and road are aria-hidden: they are the graphic rendering of a progress already written in the eyebrows. The compass walks in the lane, clear of the text, and sits below the stops anyway (z-index 1 against 2). With no pin, keyboard focus and find-in-page bring a stop into view on their own again: with the horizontal road that took a dedicated script."
+              }
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="ds-panel"
+        data-ds-accent
+        id="work-figura"
+        data-ds-panel="work-figura"
+        aria-labelledby="work-figura-t"
+      >
+        <div class="ds-panel__head">
+          <h2 class="ds-section__title" id="work-figura-t">
+            {it ? "Schermate e grafici" : "Screenshots and charts"}
+          </h2>
+          <span class="ds-panel__group"
+            >{t.secWork}<span class="ds-origin">work-figure · work-chart · work-flow</span></span
+          >
+        </div>
+
+        <p class="ds-sub__note">
+          {
+            it
+              ? "La prova accanto alla frase: una schermata o un grafico sta dentro la tappa del case study che racconta, dopo il testo. Un componente solo, WorkFigure.astro, con tre forme decise dai dati (campo media del progetto in cv.ts): schermata di telefono o di desktop, barre su una scala con una soglia facoltativa, catena di passaggi. Le demo qui sotto sono i dati veri dei case study."
+              : "The evidence next to the sentence: a screenshot or a chart sits inside the case-study stop it is about, after the text. A single component, WorkFigure.astro, with three shapes chosen by the data (the project's media field in cv.ts): a phone or desktop screenshot, bars on a scale with an optional threshold, a chain of steps. The demos below are the case studies' real data."
+          }
+        </p>
+        <div class="ds-stage">
+          <div class="journey__stop">
+            {
+              figBars && (
+                <div data-ds-snippet>
+                  <WorkFigure media={figBars} />
+                </div>
+              )
+            }
+            {figFlow && <WorkFigure media={figFlow} />}
+            {figPhone && <WorkFigure media={figPhone} />}
+          </div>
+        </div>
+        <div class="ds-spec">
+          <div class="ds-spec__row ds-spec__row--wide">
+            <span class="ds-spec__k">{t.specClass}</span>
+            <p class="ds-spec__v">
+              <code
+                >work-figure · work-figure--phone · work-figure--screen · work-figure--chart ·
+                work-figure__img · work-figure__caption · work-chart__title · work-chart__rows ·
+                work-chart__row · work-chart__label · work-chart__value · work-chart__track ·
+                work-chart__fill (--from, --to) · work-chart__threshold (--at) · work-chart__legend
+                · work-chart__legend-mark · work-flow · work-flow__node</code
+              >
+            </p>
+          </div>
+          <div class="ds-spec__row">
+            <span class="ds-spec__k">{t.specUse}</span>
+            <p class="ds-spec__v">
+              {
+                it
+                  ? "Dentro una tappa del viaggio, dopo il testo, quando una schermata o un numero mostrano quello che la frase dice. Il telefono resta largo al massimo 15rem; la schermata desktop prende la larghezza della tappa. Le barre servono per pochi numeri sulla stessa scala, la soglia per leggerli contro una regola decisa prima."
+                  : "Inside a journey stop, after the text, when a screenshot or a number shows what the sentence says. The phone stays at most 15rem wide; the desktop screenshot takes the stop's width. Bars are for a few numbers on the same scale, the threshold for reading them against a rule decided beforehand."
+              }
+            </p>
+          </div>
+          <div class="ds-spec__row ds-spec__row--dont">
+            <span class="ds-spec__k">{t.specDont}</span>
+            <p class="ds-spec__v">
+              {
+                it
+                  ? "Non mettere in un grafico un numero che nessuno strumento ha misurato: vale la regola dei testi, solo misure e soglie fissate prima. Non scrivere testo in un SVG: a 390px scalava sotto gli 11px e non cresceva con lo zoom. Non usare l'arancio per il testo piccolo: sull'ottanio non arriva a 4.5:1, sta solo sulle barre."
+                  : "Do not put in a chart a number no tool has measured: the copy rule applies, only measurements and thresholds set beforehand. Do not write text inside an SVG: at 390px it scaled below 11px and did not grow with zoom. Do not use orange for small text: on ottanio it does not reach 4.5:1, it stays on the bars."
+              }
+            </p>
+          </div>
+          <div class="ds-spec__row ds-spec__row--wide">
+            <span class="ds-spec__k">{t.specA11y}</span>
+            <p class="ds-spec__v">
+              {
+                it
+                  ? "È un figure con figcaption. Nelle barre etichetta e numero sono testo vero, e la traccia è aria-hidden: il numero è già scritto accanto. La soglia ha una legenda in chiaro, non solo il tratteggio. La catena è un ol, quindi l'ordine arriva anche a chi non vede i tratti. Le schermate hanno un alt che descrive cosa si vede, width e height nel markup (spazio riservato, nessun salto mentre la strada misura le tappe) e loading lazy."
+                  : "It is a figure with a figcaption. In the bars, label and number are real text, and the track is aria-hidden: the number is already written next to it. The threshold has a plain-text legend, not just the dashes. The chain is an ol, so the order reaches whoever cannot see the connectors. Screenshots have an alt describing what is shown, width and height in the markup (space reserved, no jump while the road measures the stops) and lazy loading."
               }
             </p>
           </div>

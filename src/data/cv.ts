@@ -224,6 +224,58 @@ export interface Project {
   automations?: Automation[];
   /** Frase d'apertura della tabella: è anche la sua didascalia accessibile. */
   automationsIntro?: string;
+  /** Schermate e grafici, ognuno dentro la tappa del processo che racconta
+   *  (`step` è l'indice in `process`). Stessi step e stessi tipi in cv.en.ts:
+   *  cambia solo la lingua, e il file dell'immagine (`.it.webp` / `.en.webp`). */
+  media?: ProjectMedia[];
+}
+
+/** Una figura dentro una tappa del case study. Tre forme:
+ *  - `phone` / `screen`: una schermata vera, in `cv-site/public/work/`;
+ *  - `bars`: barre su una scala, con una soglia se il numero va letto contro
+ *    una regola fissata prima;
+ *  - `flow`: una catena di passaggi, per un'architettura che a parole è lunga.
+ *  I numeri dei grafici seguono la regola di sempre: solo quelli misurati, o
+ *  soglie decise prima. Testo in HTML, non in un SVG: a 390px un SVG scalato
+ *  portava le scritte sotto gli 11px. */
+export type ProjectMedia = ProjectShot | ProjectBars | ProjectFlow;
+
+interface ProjectMediaBase {
+  /** Indice dello step in `process`. */
+  step: number;
+  /** La didascalia: dice cosa guardare, non ripete il testo della tappa. */
+  caption: string;
+}
+
+export interface ProjectShot extends ProjectMediaBase {
+  kind: "phone" | "screen";
+  /** Percorso pubblico, per esempio "/work/eventy-home.it.webp". */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface ProjectBars extends ProjectMediaBase {
+  kind: "bars";
+  title: string;
+  /** Il fondo scala: una barra lunga `max` riempie la traccia. */
+  max: number;
+  rows: {
+    label: string;
+    value: number;
+    /** Se c'è, la barra va da `from` a `value`: un intervallo, non un totale. */
+    from?: number;
+    /** Il numero come si legge, per esempio "6–24%". */
+    display: string;
+  }[];
+  threshold?: { value: number; label: string };
+}
+
+export interface ProjectFlow extends ProjectMediaBase {
+  kind: "flow";
+  title: string;
+  nodes: string[];
 }
 
 export interface Automation {
@@ -1998,6 +2050,28 @@ export const cvData = {
         "GitHub Copilot",
       ],
       slug: "digital-cv",
+      media: [
+        {
+          step: 2,
+          kind: "screen",
+          src: "/work/digital-cv-lente.it.webp",
+          width: 1440,
+          height: 900,
+          alt: "La pagina /design del CV: il nome, i due bottoni, la cronologia delle 24 esperienze divisa in tre corsie e l'inizio delle esperienze scelte per la lente.",
+          caption:
+            "La lente /design: l'accento arancione e le sei esperienze scelte per lei. Le 24 complete restano sopra, nella cronologia.",
+        },
+        {
+          step: 3,
+          kind: "screen",
+          src: "/work/digital-cv-vetrina.it.webp",
+          width: 1440,
+          height: 900,
+          alt: "La pagina /design-system: il titolo, l'indice laterale e i componenti del sito raccolti in gruppi per funzione.",
+          caption:
+            "La vetrina, con i componenti del sito divisi per funzione. Se una classe usata nel sito qui non compare, il push verso main si ferma.",
+        },
+      ],
       primaryMode: "tech",
       role: "AI Workflow Designer & Full-Stack Developer. Idea, UX/UI e sviluppo, da solo.",
       problem:
@@ -2115,6 +2189,41 @@ export const cvData = {
         "Claude Code",
       ],
       slug: "eventy",
+      media: [
+        {
+          step: 0,
+          kind: "bars",
+          title: "Quante uscite vere Eventy avrebbe mostrato",
+          max: 100,
+          rows: [
+            { label: "14 persone, i weekend precedenti", from: 6, value: 24, display: "6–24%" },
+          ],
+          threshold: { value: 50, label: "Soglia di stop, fissata prima: 50%" },
+          caption:
+            "Sotto la soglia. Il test con le persone l'ho rimandato e sono tornato sulle fonti.",
+        },
+        {
+          step: 2,
+          kind: "phone",
+          src: "/work/eventy-home.it.webp",
+          width: 780,
+          height: 1290,
+          alt: "La home di Eventy sul telefono: la mappa scura di Torino con i punti degli eventi di stasera, il bottone Apri la mappa, la ricerca e i filtri Stasera, Domani e Weekend.",
+          caption:
+            "La home sul telefono il 4 dicembre 2026. Ogni punto acceso sulla mappa è un evento di quella sera.",
+        },
+        {
+          step: 3,
+          kind: "bars",
+          title: "Eventi ritrovati dagli adattatori, su 60 percorsi",
+          max: 100,
+          rows: [
+            { label: "Internet pulito", value: 100, display: "100%" },
+            { label: "Internet avvelenato", value: 95.3, display: "95,3%" },
+          ],
+          caption: "Eventi inventati: zero, in tutti e due i mondi.",
+        },
+      ],
       primaryMode: "creative",
       role: "Ideatore, designer e sviluppatore, progetto personale non commerciale (2026).",
       problem:
@@ -2262,6 +2371,22 @@ export const cvData = {
         "Claude Code",
       ],
       slug: "looking-for-flights",
+      media: [
+        {
+          step: 3,
+          kind: "bars",
+          title: "Minuti fra un controllo dei messaggi e l'altro",
+          max: 45,
+          rows: [
+            { label: "Workflow, sulla carta", value: 15, display: "15 min" },
+            { label: "Workflow, misurato", value: 26, display: "26 min" },
+            { label: "Workflow, a volte", value: 42, display: "42 min" },
+            { label: "Cloudflare Worker", value: 0, display: "subito" },
+          ],
+          caption:
+            "Il Worker non controlla a intervalli: riceve il messaggio da Telegram nel momento in cui arriva.",
+        },
+      ],
       primaryMode: "tech",
       role: "Ideatore e unico utente, progetto personale costruito con Claude Code (2026).",
       problem:
@@ -2325,6 +2450,21 @@ export const cvData = {
         "Vercel",
       ],
       slug: "trip-runway",
+      media: [
+        {
+          step: 2,
+          kind: "flow",
+          title: "Una chiamata per rotta, non per persona",
+          nodes: [
+            "Tre persone seguono la stessa rotta",
+            "Di notte il cron prende le rotte salvate",
+            "Una sola chiamata all'API dei voli",
+            "Il prezzo nuovo arriva a tutte e tre",
+          ],
+          caption:
+            "Un esempio con tre persone. Le chiamate crescono con le rotte, non con chi le segue.",
+        },
+      ],
       primaryMode: "tech",
       role: "Full-Stack Developer & Product Owner, progetto personale in sviluppo (2026).",
       problem:
@@ -2382,6 +2522,21 @@ export const cvData = {
         "Prototipazione",
       ],
       slug: "product-discovery",
+      media: [
+        {
+          step: 3,
+          kind: "bars",
+          title: "Dalle idee allo sviluppo",
+          max: 17,
+          rows: [
+            { label: "Idee uscite dalla mappa", value: 17, display: "17" },
+            { label: "Rimaste dopo la matrice Valore/Sforzo", value: 4, display: "4" },
+            { label: "In sviluppo", value: 1, display: "1" },
+          ],
+          caption:
+            "Ogni idea era legata a un bisogno della mappa. A scartarne 13 è stata la matrice.",
+        },
+      ],
       primaryMode: "creative",
       role: "UX Researcher & Product Strategist, progetto in corso con un socio tecnico (2026).",
       problem:

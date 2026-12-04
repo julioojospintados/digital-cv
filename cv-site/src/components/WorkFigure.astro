@@ -1,0 +1,88 @@
+---
+/**
+ * WorkFigure — una figura dentro una tappa del case study: una schermata vera
+ * (`phone`, `screen`), un grafico a barre (`bars`) o una catena di passaggi
+ * (`flow`). I dati stanno in cv.ts / cv.en.ts, campo `media` del progetto.
+ *
+ * Perché i grafici sono HTML e non SVG: la tappa, su un telefono da 390px, è
+ * larga circa 234px di contenuto. Un SVG disegnato a 320 e scalato lì dentro
+ * portava le scritte sotto gli 11px, e un testo dentro un SVG non cresce con
+ * lo zoom del browser. Qui etichette e numeri sono testo vero, ai corpi del
+ * sito; solo le barre sono disegno, e sono aria-hidden perché il numero è
+ * già scritto accanto.
+ */
+import type { ProjectMedia } from "@cv-data";
+
+interface Props {
+  media: ProjectMedia;
+}
+
+const { media } = Astro.props;
+const pct = (n: number, max: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
+---
+
+{
+  (media.kind === "phone" || media.kind === "screen") && (
+    <figure class={`work-figure work-figure--${media.kind}`}>
+      <img
+        class="work-figure__img"
+        src={media.src}
+        alt={media.alt}
+        width={media.width}
+        height={media.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="work-figure__caption">{media.caption}</figcaption>
+    </figure>
+  )
+}
+
+{
+  media.kind === "bars" && (
+    <figure class="work-figure work-figure--chart">
+      <p class="work-chart__title">{media.title}</p>
+      <ul class="work-chart__rows">
+        {media.rows.map((row) => (
+          <li class="work-chart__row">
+            <span class="work-chart__label">{row.label}</span>
+            <span class="work-chart__value">{row.display}</span>
+            <span class="work-chart__track" aria-hidden="true">
+              <span
+                class="work-chart__fill"
+                style={`--from: ${pct(row.from ?? 0, media.max)}; --to: ${pct(row.value, media.max)};`}
+              />
+              {media.threshold && (
+                <span
+                  class="work-chart__threshold"
+                  style={`--at: ${pct(media.threshold.value, media.max)};`}
+                />
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {media.threshold && (
+        <p class="work-chart__legend">
+          <span class="work-chart__legend-mark" aria-hidden="true" />
+          {media.threshold.label}
+        </p>
+      )}
+      <figcaption class="work-figure__caption">{media.caption}</figcaption>
+    </figure>
+  )
+}
+
+{
+  media.kind === "flow" && (
+    <figure class="work-figure work-figure--chart">
+      <p class="work-chart__title">{media.title}</p>
+      <ol class="work-flow">
+        {media.nodes.map((node) => (
+          <li class="work-flow__node">{node}</li>
+        ))}
+      </ol>
+      <figcaption class="work-figure__caption">{media.caption}</figcaption>
+    </figure>
+  )
+}

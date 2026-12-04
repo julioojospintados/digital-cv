@@ -8,6 +8,7 @@ import Layout from "../../layouts/Layout.astro";
 // sito storico: vive in julioojospintados/old-digital-cv. La vetrina vera e'
 // /design-system.
 import WorkNav from "../../components/WorkNav.astro";
+import WorkFigure from "../../components/WorkFigure.astro";
 import { cvData } from "@cv-data";
 import { LOCALES, lensPath } from "../../lib/cv-i18n";
 import "../../styles/work-page.css";
@@ -176,6 +177,11 @@ const sigla = projectInitials(project.name);
                 </p>
                 {step.title && <h3 class="journey__stop-title">{step.title}</h3>}
                 <p class="journey__text">{step.body}</p>
+                {(project.media ?? [])
+                  .filter((m) => m.step === i)
+                  .map((m) => (
+                    <WorkFigure media={m} />
+                  ))}
                 {slug === "digital-cv" && /design system/i.test(step.title ?? "") && (
                   <a href="/design-system" class="work-ds-link">
                     Esplora il design system

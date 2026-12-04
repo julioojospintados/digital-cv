@@ -1572,6 +1572,28 @@ export const cvDataEn = {
         "GitHub Copilot",
       ],
       slug: "digital-cv",
+      media: [
+        {
+          step: 2,
+          kind: "screen",
+          src: "/work/digital-cv-lente.en.webp",
+          width: 1440,
+          height: 900,
+          alt: "The CV's /en/design page: the name, the two buttons, the timeline of all 24 roles split into three lanes, and the start of the roles picked for the lens.",
+          caption:
+            "The /design lens: the orange accent and the six roles picked for it. All 24 stay above, in the timeline.",
+        },
+        {
+          step: 3,
+          kind: "screen",
+          src: "/work/digital-cv-vetrina.en.webp",
+          width: 1440,
+          height: 900,
+          alt: "The /en/design-system page: the title, the side index and the site's components gathered into groups by function.",
+          caption:
+            "The showcase, with the site's components grouped by function. If a class used on the site does not appear here, the push to main stops.",
+        },
+      ],
       primaryMode: "tech",
       role: "AI Workflow Designer & Full-Stack Developer. Idea, UX/UI and development, on my own.",
       problem:
@@ -1689,6 +1711,41 @@ export const cvDataEn = {
         "Claude Code",
       ],
       slug: "eventy",
+      media: [
+        {
+          step: 0,
+          kind: "bars",
+          title: "How many real nights out Eventy would have shown",
+          max: 100,
+          rows: [
+            { label: "14 people, the previous weekends", from: 6, value: 24, display: "6–24%" },
+          ],
+          threshold: { value: 50, label: "Stop threshold, set beforehand: 50%" },
+          caption:
+            "Below the threshold. I put the test with people on hold and went back to the sources.",
+        },
+        {
+          step: 2,
+          kind: "phone",
+          src: "/work/eventy-home.en.webp",
+          width: 780,
+          height: 1330,
+          alt: "Eventy's home on a phone: the dark map of Turin with dots for tonight's events, the Open the map button, search and the Tonight, Tomorrow and Weekend filters.",
+          caption:
+            "The home on a phone on 4 December 2026. Every lit dot on the map is an event that evening.",
+        },
+        {
+          step: 3,
+          kind: "bars",
+          title: "Events found by the adapters, over 60 runs",
+          max: 100,
+          rows: [
+            { label: "Clean internet", value: 100, display: "100%" },
+            { label: "Poisoned internet", value: 95.3, display: "95.3%" },
+          ],
+          caption: "Invented events: zero, in both worlds.",
+        },
+      ],
       primaryMode: "creative",
       role: "Creator, designer and developer, personal non-commercial project (2026).",
       problem:
@@ -1836,6 +1893,22 @@ export const cvDataEn = {
         "Claude Code",
       ],
       slug: "looking-for-flights",
+      media: [
+        {
+          step: 3,
+          kind: "bars",
+          title: "Minutes between one message check and the next",
+          max: 45,
+          rows: [
+            { label: "Workflow, on paper", value: 15, display: "15 min" },
+            { label: "Workflow, measured", value: 26, display: "26 min" },
+            { label: "Workflow, at times", value: 42, display: "42 min" },
+            { label: "Cloudflare Worker", value: 0, display: "at once" },
+          ],
+          caption:
+            "The Worker does not check at intervals: it receives the message from Telegram the moment it arrives.",
+        },
+      ],
       primaryMode: "tech",
       role: "Creator and only user, personal project built with Claude Code (2026).",
       problem:
@@ -1899,6 +1972,21 @@ export const cvDataEn = {
         "Vercel",
       ],
       slug: "trip-runway",
+      media: [
+        {
+          step: 2,
+          kind: "flow",
+          title: "One call per route, not per person",
+          nodes: [
+            "Three people follow the same route",
+            "At night the cron picks up the saved routes",
+            "A single call to the flights API",
+            "The new price reaches all three",
+          ],
+          caption:
+            "An example with three people. Calls grow with the routes, not with who follows them.",
+        },
+      ],
       primaryMode: "tech",
       role: "Full-Stack Developer & Product Owner, personal project in development (2026).",
       problem:
@@ -1956,6 +2044,21 @@ export const cvDataEn = {
         "Prototyping",
       ],
       slug: "product-discovery",
+      media: [
+        {
+          step: 3,
+          kind: "bars",
+          title: "From ideas to development",
+          max: 17,
+          rows: [
+            { label: "Ideas that came out of the map", value: 17, display: "17" },
+            { label: "Left after the Value/Effort matrix", value: 4, display: "4" },
+            { label: "In development", value: 1, display: "1" },
+          ],
+          caption:
+            "Each idea was tied to a need on the map. The matrix is what dropped 13 of them.",
+        },
+      ],
       primaryMode: "creative",
       role: "UX Researcher & Product Strategist, ongoing project with a technical partner (2026).",
       problem:
