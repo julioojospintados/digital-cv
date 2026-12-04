@@ -1579,6 +1579,9 @@ export const cvDataEn = {
           src: "/work/digital-cv-lente.en.webp",
           width: 1440,
           height: 900,
+          phoneSrc: "/work/digital-cv-lente-telefono.en.webp",
+          phoneWidth: 780,
+          phoneHeight: 968,
           alt: "The CV's /en/design page: the name, the two buttons, the timeline of all 24 roles split into three lanes, and the start of the roles picked for the lens.",
           caption:
             "The /design lens: the orange accent and the six roles picked for it. All 24 stay above, in the timeline.",
@@ -1589,6 +1592,9 @@ export const cvDataEn = {
           src: "/work/digital-cv-vetrina.en.webp",
           width: 1440,
           height: 900,
+          phoneSrc: "/work/digital-cv-vetrina-telefono.en.webp",
+          phoneWidth: 780,
+          phoneHeight: 830,
           alt: "The /en/design-system page: the title, the side index and the site's components gathered into groups by function.",
           caption:
             "The showcase, with the site's components grouped by function. If a class used on the site does not appear here, the push to main stops.",

@@ -24,15 +24,25 @@ const pct = (n: number, max: number) => `${Math.max(0, Math.min(100, (n / max) *
 {
   (media.kind === "phone" || media.kind === "screen") && (
     <figure class={`work-figure work-figure--${media.kind}`}>
-      <img
-        class="work-figure__img"
-        src={media.src}
-        alt={media.alt}
-        width={media.width}
-        height={media.height}
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        {media.phoneSrc && (
+          <source
+            media="(max-width: 48rem)"
+            srcset={media.phoneSrc}
+            width={media.phoneWidth}
+            height={media.phoneHeight}
+          />
+        )}
+        <img
+          class="work-figure__img"
+          src={media.src}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <figcaption class="work-figure__caption">{media.caption}</figcaption>
     </figure>
   )

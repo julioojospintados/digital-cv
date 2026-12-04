@@ -57,6 +57,11 @@ describe("figure dei case study", () => {
           if (m.kind !== "phone" && m.kind !== "screen") continue;
           expect(m.src, `${p.slug}: ${m.src}`).toMatch(new RegExp(`\\.${lingua}\\.webp$`));
           expect(existsSync(PUBLIC + m.src), `${p.slug}: manca ${m.src}`).toBe(true);
+          if (m.phoneSrc) {
+            expect(m.phoneSrc).toMatch(new RegExp(`\\.${lingua}\\.webp$`));
+            expect(existsSync(PUBLIC + m.phoneSrc), `${p.slug}: manca ${m.phoneSrc}`).toBe(true);
+            expect(m.phoneWidth && m.phoneHeight, `${p.slug}: misure del ritaglio`).toBeTruthy();
+          }
           expect(m.alt.length, `${p.slug}: alt vuoto`).toBeGreaterThan(20);
         }
       }

@@ -1583,11 +1583,20 @@
   margin: var(--size-12) 0 0;
 }
 
+/* picture è in linea di suo: a blocco, l'immagine prende la larghezza
+   della tappa come quando era sola. */
+.work-figure picture {
+  display: block;
+}
+
+/* La cornice è più chiara del bordo delle card: una schermata del sito ha
+   lo stesso fondo ottanio della pagina, e con il bordo solito i suoi
+   comandi sembravano comandi veri della tappa. */
 .work-figure__img {
   display: block;
   width: 100%;
   height: auto;
-  border: var(--line-1) solid var(--color-border);
+  border: var(--line-1) solid color-mix(in srgb, var(--color-text-muted) 45%, transparent);
   border-radius: var(--radius-4);
   background: rgba(0, 0, 0, 0.2);
 }
@@ -1701,35 +1710,37 @@
   border-left: var(--line-2) dashed var(--color-text-primary);
 }
 
-/* La catena di passaggi: un elenco ordinato, ogni passaggio un riquadro,
-   unito al precedente da un tratto. Il tratto è decorazione: l'ordine lo
-   dice già l'<ol>. */
+/* La catena di passaggi: un elenco ordinato con un filetto nel colore della
+   lente a sinistra e il numero del passaggio davanti a ogni riga. Prima ogni
+   passaggio era un riquadro con bordo, e quattro riquadri impilati su un
+   telefono si leggevano come opzioni da scegliere (review UX, 2026-12-04).
+   Il numero lo scrive il CSS, l'ordine lo dice già l'<ol>. */
 .work-flow {
+  counter-reset: passo;
   list-style: none;
   margin: var(--size-4) 0 0;
-  padding: 0;
+  padding: 0 0 0 var(--size-16);
+  border-left: var(--line-2) solid var(--color-accent);
   display: flex;
   flex-direction: column;
-  gap: var(--size-20);
+  gap: var(--size-12);
 }
 
 .work-flow__node {
-  position: relative;
-  padding: var(--size-8) var(--size-12);
-  border: var(--line-1) solid var(--color-border);
-  border-radius: var(--radius-4);
+  counter-increment: passo;
+  display: flex;
+  gap: var(--size-8);
   font-size: var(--fs-14);
   line-height: 1.4;
   color: var(--color-text-primary);
 }
 
-.work-flow__node + .work-flow__node::before {
-  content: "";
-  position: absolute;
-  left: var(--size-20);
-  top: -1.25rem;
-  height: var(--size-20);
-  border-left: var(--line-2) solid var(--color-accent);
+.work-flow__node::before {
+  content: counter(passo, decimal-leading-zero);
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-text-muted);
 }
 
 /* Arrivo: i risultati misurabili — dati in mono, il traguardo della strada */

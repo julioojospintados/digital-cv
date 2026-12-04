@@ -254,6 +254,12 @@ export interface ProjectShot extends ProjectMediaBase {
   alt: string;
   width: number;
   height: number;
+  /** Per una schermata desktop: il ritaglio della stessa pagina vista dal
+   *  telefono, servito sotto i 48rem. Senza, a 390px una schermata da 1440
+   *  scendeva a 292px e il testo dentro a circa 3px (review UX, 2026-12-04). */
+  phoneSrc?: string;
+  phoneWidth?: number;
+  phoneHeight?: number;
 }
 
 export interface ProjectBars extends ProjectMediaBase {
@@ -2057,6 +2063,9 @@ export const cvData = {
           src: "/work/digital-cv-lente.it.webp",
           width: 1440,
           height: 900,
+          phoneSrc: "/work/digital-cv-lente-telefono.it.webp",
+          phoneWidth: 780,
+          phoneHeight: 1028,
           alt: "La pagina /design del CV: il nome, i due bottoni, la cronologia delle 24 esperienze divisa in tre corsie e l'inizio delle esperienze scelte per la lente.",
           caption:
             "La lente /design: l'accento arancione e le sei esperienze scelte per lei. Le 24 complete restano sopra, nella cronologia.",
@@ -2067,6 +2076,9 @@ export const cvData = {
           src: "/work/digital-cv-vetrina.it.webp",
           width: 1440,
           height: 900,
+          phoneSrc: "/work/digital-cv-vetrina-telefono.it.webp",
+          phoneWidth: 780,
+          phoneHeight: 832,
           alt: "La pagina /design-system: il titolo, l'indice laterale e i componenti del sito raccolti in gruppi per funzione.",
           caption:
             "La vetrina, con i componenti del sito divisi per funzione. Se una classe usata nel sito qui non compare, il push verso main si ferma.",
