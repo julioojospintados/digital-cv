@@ -12,7 +12,7 @@ const back = lensPath(DEFAULT_MODE, "it");
 
 <Layout
   title="Privacy — Giulio Occhipinti"
-  description="Informativa privacy del CV digitale di Giulio Occhipinti: quali dati raccoglie il sito, con quali strumenti e come gestire il consenso."
+  description="Informativa privacy del CV digitale di Giulio Occhipinti: quali dati raccoglie il sito, con quali strumenti, dove finiscono e come esercitare i tuoi diritti."
 >
   <nav class="privacy-nav">
     <go-logo>GO</go-logo>
@@ -68,6 +68,19 @@ const back = lensPath(DEFAULT_MODE, "it");
         Solo per capire come si naviga il sito e migliorarne l'usabilità. Nessuna pubblicità,
         nessuna profilazione a scopo commerciale, nessuna vendita di dati a terzi.
       </p>
+      <p class="privacy-section__text">
+        La base è il mio legittimo interesse a capire se il sito funziona per chi lo usa (art. 6,
+        par. 1, lett. f del GDPR). Puoi opporti in qualsiasi momento: scrivimi e smetto di trattare
+        i tuoi dati.
+      </p>
+    </section>
+    <section class="privacy-section">
+      <h2 class="privacy-section__title">Dove finiscono</h2>
+      <p class="privacy-section__text">
+        PostHog e Vercel sono società con sede negli Stati Uniti, e i dati raccolti da PostHog
+        stanno sui suoi server americani. Il trasferimento fuori dall'Unione europea avviene con le
+        garanzie previste dal GDPR (artt. 44-49) nei contratti di questi fornitori.
+      </p>
     </section>
 
     <section class="privacy-section">
@@ -82,8 +95,8 @@ const back = lensPath(DEFAULT_MODE, "it");
     <section class="privacy-section">
       <h2 class="privacy-section__title">I tuoi diritti</h2>
       <p class="privacy-section__text">
-        Accesso, rettifica, cancellazione, opposizione: scrivimi all'email sopra e rispondo
-        direttamente io. Puoi anche rivolgerti al <a
+        Accesso, rettifica, cancellazione, limitazione, portabilità, opposizione: scrivimi all'email
+        sopra e rispondo direttamente io, entro un mese. Puoi anche rivolgerti al <a
           class="privacy-link"
           href="https://www.garanteprivacy.it"
           target="_blank"
